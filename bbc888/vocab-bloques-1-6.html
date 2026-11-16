@@ -1,0 +1,322 @@
+<!doctype html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex,nofollow'><title>词汇表</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap'><style>:root{
+  --paper:#e9e7e1;--card:#f4f3ef;--ink:#1a1916;--ink2:#43413b;--muted:#78756c;
+  --rule:#cfcbc1;--rule-soft:#dcd8ce;
+  --red:#bb392a;--blue:#2b5378;--blue-rgb:43,83,120;
+  --tint-rgb:34,94,156;--tint-a:.175;--tint-b:.07;
+  --graph:#6e6f72;--graph-rgb:110,111,114;
+  --deep:#20303a;--deep-ink:#ebe8e1;--deep-dim:#93a1a8;--deep-rule:#3b4c57;
+  --deep-red:#e07a63;
+  --now:#20303a;--now-ink:#ebe8e1;
+  --hl:#d9b45e;--hl-ink:#1a1916;
+
+  --rhythm:30rem;      /* max width of a measure — an instrument, not a console */
+  --measure:47rem;     /* the page column */
+  --reading:19px;      /* reader pages override this from localStorage */
+  --read:"Source Serif 4",Georgia,serif;
+  --app:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --hans:"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  --hanx:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;
+
+  --es-bg:var(--paper);        --es-card:var(--card);
+  --es-panel:var(--card);      --es-instrument:var(--card);
+  --es-ink:var(--ink);         --es-soft:var(--ink2);
+  --es-muted:var(--muted);     --es-rule:var(--rule);
+  --es-gold:var(--hl);         --es-accent:var(--blue);
+  --es-deep:var(--deep);       --es-rec:var(--deep);
+  --es-go:var(--blue);         --es-measure:var(--measure);
+  --es-serif:var(--read);      --es-han:var(--hans);
+  --es-sans:var(--hanx);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16161a;--card:#1e1e24;--ink:#e8e6e0;--ink2:#c2bfb7;--muted:#8b887f;
+  --rule:#33333c;--rule-soft:#282830;
+  --red:#e77a67;--blue:#87afd6;--blue-rgb:135,175,214;
+  --tint-rgb:120,168,214;--tint-a:.20;--tint-b:.085;
+  --graph:#9b9ca0;--graph-rgb:155,156,160;
+  --deep:#242b33;--deep-ink:#e8e6e0;--deep-dim:#98a4ac;--deep-rule:#3a444d;
+  --deep-red:#e77a67;
+  --now:#cfd4d9;--now-ink:#14181c;
+  --hl:#d9b45e;--hl-ink:#14181c;
+}}
+:root[data-theme="dark"]{
+  --paper:#16161a;--card:#1e1e24;--ink:#e8e6e0;--ink2:#c2bfb7;--muted:#8b887f;
+  --rule:#33333c;--rule-soft:#282830;
+  --red:#e77a67;--blue:#87afd6;--blue-rgb:135,175,214;
+  --tint-rgb:120,168,214;--tint-a:.20;--tint-b:.085;
+  --graph:#9b9ca0;--graph-rgb:155,156,160;
+  --deep:#242b33;--deep-ink:#e8e6e0;--deep-dim:#98a4ac;--deep-rule:#3a444d;
+  --deep-red:#e77a67;
+  --now:#cfd4d9;--now-ink:#14181c;
+  --hl:#d9b45e;--hl-ink:#14181c;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--read);font-size:17px;line-height:1.6;padding:0 0 4.5rem;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap,.doc{max-width:var(--measure);margin:0 auto;padding:0 1.4rem}
+
+/* ---- the hand ----------------------------------------------------------- */
+.mk{display:inline-block;background-color:currentColor;vertical-align:middle;
+  pointer-events:none;-webkit-mask-image:var(--m);mask-image:var(--m);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hand{color:var(--red)}
+.field .hand{color:var(--deep-red)}
+.sig{color:var(--blue);line-height:1}
+
+/* ---- masthead ----------------------------------------------------------- */
+.mstrip{background:var(--deep);color:var(--deep-ink);display:flex;
+  justify-content:space-between;gap:1rem;padding:.5rem 1.4rem;
+  font-family:var(--app);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase}
+.mstrip .zh{font-family:var(--hanx);letter-spacing:.2em;text-transform:none}
+.kicker{font-family:var(--hanx);font-size:.78rem;letter-spacing:.22em;
+  color:var(--muted);margin:2.4rem 0 .9rem}
+h1{font-family:var(--hans);font-weight:500;font-size:clamp(1.9rem,7vw,2.5rem);
+  line-height:1.15;letter-spacing:.02em;margin:0;
+  display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.sub{font-family:var(--hanx);font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.rule{border:0;height:1px;background:var(--rule);margin:1.6rem 0 0}
+
+/* ---- movement heads. Arabic, with the count, because a student has to
+       count them and I·II·III reads as a chapter number. ------------------ */
+.mvh{display:flex;align-items:baseline;gap:1.1rem;border-top:2px solid var(--ink);
+  padding-top:.9rem;margin:4.2rem 0 0}
+.mvn{font-family:var(--read);font-variation-settings:"opsz" 60;font-weight:600;
+  font-size:clamp(2.4rem,8vw,3.2rem);line-height:.9;color:var(--ink);
+  letter-spacing:-.02em}
+.mvn .of{font-family:var(--app);font-weight:400;font-size:.85rem;
+  letter-spacing:.04em;color:var(--graph);margin-left:.18rem;vertical-align:super}
+.mvt{font-family:var(--hans);font-weight:700;font-size:clamp(1.5rem,5.4vw,2rem);
+  line-height:1.3;color:var(--ink)}
+
+/* ---- instructions ------------------------------------------------------- */
+/* No card. Generic containment is what made nine exercises look like nine
+   identical homework rows. */
+.how{font-family:var(--hanx);font-size:.95rem;line-height:2.05;color:var(--ink2);
+  max-width:32rem;margin:1.5rem 0 0}
+.how p{margin:0 0 .5rem}
+.how p:last-child{margin:0}
+.how .lead{color:var(--ink)}
+.how b,.how strong{font-weight:500;color:var(--ink);
+  box-shadow:inset 0 -.32em 0 rgba(var(--tint-rgb),.3)}
+.note,.legend{font-family:var(--hanx);font-size:.8rem;line-height:1.95;
+  color:var(--muted);margin:2.2rem 0 0;padding-top:1rem;
+  border-top:1px solid var(--rule);max-width:30rem}
+
+/* ---- controls: square, hairline, never a rounded pill ------------------- */
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:not(.ghost):not(.cal){font-family:var(--hanx);font-size:.9rem;
+  min-height:44px;padding:0 1.1rem;border-radius:2px;
+  border:1px solid var(--rule);background:none;color:var(--ink2);
+  transition:border-color .15s ease,color .15s ease,background .15s ease}
+button:not(.ghost):hover:not(:disabled){border-color:var(--ink2);color:var(--ink)}
+button:not(.ghost):disabled{opacity:.38;cursor:default}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* yellow means live audio, playing or capturing — and nothing else */
+button.playing:not(.ghost),button.rec:not(.ghost){
+  background:var(--hl);border-color:var(--hl);color:var(--hl-ink)}
+button.ghost{border:0;background:none;border-radius:0;padding:.35rem 1px;
+  font-family:var(--hanx);font-size:.85rem;color:var(--blue);min-height:0;
+  border-bottom:1px dotted currentColor}
+button.ghost:disabled{color:var(--muted);opacity:.45;cursor:default}
+button.ghost.on{color:var(--ink);border-bottom-style:solid;
+  border-bottom-color:var(--blue)}
+.btns,.tp{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.4rem 0 0}
+
+/* ---- items -------------------------------------------------------------- */
+.items{margin:2.2rem 0 0}
+.items>.item{padding:1.9rem 0 0;border-top:1px solid var(--rule);
+  background:none;border-radius:0;position:relative}
+.items>.item:first-child{border-top:0;padding-top:1rem}
+.ihd{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  margin:0 0 .8rem}
+.n,.inum{font-family:var(--app);font-size:10.5px;letter-spacing:.16em;
+  color:var(--graph);margin:0}
+.izh,.item>.zh{font-family:var(--hanx);font-size:.82rem;color:var(--muted);
+  margin:0 0 .6rem}
+
+/* ---- the foot ----------------------------------------------------------- */
+.foot,.colophon{margin:3.4rem 0 0;padding-top:1.2rem;
+  border-top:1px solid var(--rule);display:flex;justify-content:space-between;
+  align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.foot .who,.colophon .who{font-family:var(--hanx);font-size:.82rem;
+  letter-spacing:.16em;color:var(--muted)}
+.foot .who span,.colophon .who span{display:block;font-family:var(--app);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--graph);margin-top:.45rem}
+
+/* ---- family marks ------------------------------------------------------- */
+.fmw{display:inline-block;height:1.4em;line-height:1.4em}
+.fm{display:inline-flex;width:30px;height:14px;position:relative;
+  vertical-align:middle;color:var(--graph);gap:1.5px}
+.fm i{background:currentColor}
+.f-pron{align-items:flex-start}
+.f-pron i.c{flex:1;height:8px}
+.f-pron i.tie{position:absolute;left:24%;right:26%;bottom:1px;height:5px;
+  background:none;border:1px solid currentColor;border-top:0;border-radius:0 0 6px 6px}
+.f-song{align-items:flex-end}
+.f-song i.c{flex:1}
+.f-song i.h1{height:14px}.f-song i.h2{height:7px}
+.f-song i.h3{height:10.5px}.f-song i.h4{height:4px}
+.f-talk{flex-direction:column;justify-content:center;gap:3.5px}
+.f-talk i{height:4px;flex:none}
+.f-talk i.t1{width:55%}.f-talk i.t2{width:74%;margin-left:auto}
+.f-read{flex-direction:column;justify-content:center;gap:3px}
+.f-read i{height:2px;flex:none;width:100%;opacity:.85}
+.f-read i.s{width:58%}
+.f-grid{flex-wrap:wrap;gap:1.5px;align-content:center}
+.f-grid i.g{width:6.4px;height:6px;background:none;
+  box-shadow:inset 0 0 0 1px currentColor;opacity:.75}
+.f-grid i.g.on{background:currentColor;box-shadow:none;opacity:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{--pad:max(1.4rem,(100vw - var(--measure))/2);
+  padding-left:var(--pad);padding-right:var(--pad)}
+body > .mstrip,body > .field{
+  margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+
+.vl .how{white-space:pre-line}
+.vl-tools{position:sticky;top:0;z-index:5;background:var(--paper);
+  padding:.6rem 0 .5rem;margin:0 0 .4rem;border-bottom:1px solid var(--rule)}
+.vl-modes{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;align-items:baseline}
+.vl-sub{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;align-items:baseline;margin-top:.35rem;
+  font:500 .8rem/1.4 var(--app);color:var(--muted)}
+.vl-sub b{color:var(--ink);font-weight:500}
+.vl-sub [hidden]{display:none}
+.vl-sec{margin:1.8rem 0 0}
+.vl-grp{margin:1rem 0 .1rem;font:600 .95rem var(--hanx);color:var(--muted);letter-spacing:.08em}
+.vl-key{display:flex;gap:.8rem;align-items:baseline;margin:.2rem 0 .3rem;padding:.5rem .8rem;
+  background:var(--card);border-radius:10px;width:fit-content}
+.vl-key .es{font:600 1.5rem var(--read)}
+.vl-key .zh{font:500 1rem var(--hans);color:var(--ink2)}
+.vl-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.2rem 1rem;
+  padding:.65rem .15rem;border-bottom:1px solid var(--rule-soft);align-items:start}
+.vl-row .es{font:500 1.18rem/1.35 var(--read);color:var(--ink)}
+.vl-row .es.off{color:var(--muted);opacity:.6}
+.vl-row .zh{font:500 1.02rem/1.5 var(--hans);color:var(--ink2)}
+.vl-row .vl-note{grid-column:1/-1;font:400 .85rem/1.5 var(--hanx);color:var(--muted)}
+.vl-row .vl-note i{font:italic .95rem var(--read);color:var(--ink2)}
+.vl-forms{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem .45rem;margin-top:.15rem}
+.vl-f{display:inline-flex;align-items:baseline;gap:.35rem;padding:.18rem .55rem;
+  border:1px solid var(--rule);border-radius:999px;background:var(--card)}
+.vl-f .p{font:500 .72rem var(--hanx);color:var(--muted)}
+.vl-f .e{font:500 1rem var(--read);color:var(--ink)}
+.vl-f.cl{border-style:dashed}
+.vl-f.cl .p{font-size:.78rem;color:var(--ink2)}
+/* a covered word: a blue dashed box with a ? until the row is tapped */
+.vl-row.q-es,.vl-row.q-zh{cursor:pointer}
+.vl-row.q-es:not(.shown) .h-es,.vl-row.q-zh:not(.shown) .h-zh,
+.vl-row.q-es:not(.shown) .h-any,.vl-row.q-zh:not(.shown) .h-any{
+  position:relative;color:transparent;background:rgba(var(--blue-rgb),.2);
+  outline:2px dashed var(--blue);outline-offset:-2px;border-radius:7px;user-select:none}
+.vl-row.q-es:not(.shown) .h-es::after,.vl-row.q-zh:not(.shown) .h-zh::after{
+  content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:700 1.15rem var(--read);color:var(--blue)}
+.vl-row.q-es:not(.shown) .h-any *,.vl-row.q-zh:not(.shown) .h-any *,
+.vl-row.q-zh:not(.shown) .h-zh *{color:transparent}
+.vl-row.q-es:not(.shown) .es:not(.off),.vl-row.q-zh:not(.shown) .zh{min-width:5.5rem;justify-self:start}
+/* a row waiting to be tapped (mixed mode) */
+.vl.mix .vl-row.q-es:not(.shown),.vl.mix .vl-row.q-zh:not(.shown){
+  border-left:3px solid var(--blue);padding-left:.6rem}
+.vl-judge{grid-column:1/-1;display:none;gap:.6rem;margin-top:.35rem}
+.vl.judge .vl-row.shown .vl-judge{display:flex}
+button.vl-j:not(.ghost){font-size:.85rem;padding:.25rem .8rem}
+button.vl-j.on:not(.ghost){background:var(--blue);border-color:var(--blue);color:#fff}
+.vl-row .tick{display:none}
+.vl.judge .vl-row.known .tick{display:inline;margin-left:.4rem;color:var(--blue);font:600 .9rem var(--hanx)}
+.vl.judge.only .vl-row.known{display:none}
+</style></head><body><div class='mstrip'><span class='zh'>阿弟西语研究社</span><span>零基础课程</span></div>
+<main class='vl' id='vl'>
+<p class='kicker'>课外练习</p>
+<h1>词汇表<span class="fmw"><span class="fm f-read"><i class="l"></i><i class="l"></i><i class="l s"></i></span></span></h1>
+<p class='sub'>第一到第六单元</p>
+<hr class='rule'>
+<p class='how'>第一到第六单元学过的词。
+从头看到尾就行：大部分词都显示，有几个遮住了西语或者中文，先在心里说出来，再点一下看答案。点“换一批”，遮住的词就换了。
+想多考一点，就选“遮住西语”或“遮住中文”。会了点“会了”，以后可以只看还不会的。</p>
+<div class='vl-tools'>
+<div class='vl-modes'><button class='ghost' data-mode='mix' type='button'>随机遮几个</button><button class='ghost' data-mode='es' type='button'>遮住西语</button><button class='ghost' data-mode='zh' type='button'>遮住中文</button><button class='ghost' data-mode='all' type='button'>全部显示</button></div>
+<div class='vl-sub'><button class='ghost' id='again' type='button'>换一批</button><span id='score'>会了 <b id='n'>0</b>/<b id='tot'>0</b></span><button class='ghost' id='only' type='button'>只看还不会的</button><button class='ghost' id='reset' type='button'>重新开始</button></div>
+</div>
+<div id='list'></div>
+</main>
+<script>
+const DATA = {"slug": "vocab-bloques-1-6", "sections": [{"t": "动词", "groups": [["", [{"id": "querer", "es": "querer", "zh": "想要", "note": "", "off": true, "forms": [["quiero", "我"], ["quieres", "你"], ["quiere", "他/她"]]}, {"id": "poder", "es": "poder", "zh": "能，可以", "note": "", "off": true, "forms": [["puedo", "我"], ["puedes", "你"], ["puede", "他/她"]]}, {"id": "tener", "es": "tener", "zh": "有", "note": "", "off": true, "forms": [["tengo", "我"], ["tienes", "你"], ["tiene", "他/她"]]}, {"id": "tener que", "es": "tener que", "zh": "得，必须", "note": "", "off": true, "forms": [["tengo que", "我"], ["tienes que", "你"], ["tiene que", "他/她"]]}, {"id": "comer", "es": "comer", "zh": "吃", "note": "", "off": false, "forms": [["como", "我"], ["comes", "你"], ["come", "他/她"]]}, {"id": "tomar", "es": "tomar", "zh": "喝，吃", "note": "", "off": false, "forms": [["tomo", "我"], ["tomas", "你"], ["toma", "他/她"]]}, {"id": "trabajar", "es": "trabajar", "zh": "工作", "note": "", "off": false, "forms": [["trabajo", "我"], ["trabajas", "你"], ["trabaja", "他/她"]]}, {"id": "descansar", "es": "descansar", "zh": "休息", "note": "", "off": false, "forms": [["descanso", "我"], ["descansas", "你"], ["descansa", "他/她"]]}, {"id": "comprar", "es": "comprar", "zh": "买", "note": "", "off": false, "forms": [["compro", "我"], ["compras", "你"], ["compra", "他/她"]]}, {"id": "esperar", "es": "esperar", "zh": "等", "note": "", "off": false, "forms": [["espero", "我"], ["esperas", "你"], ["espera", "他/她"]], "clit": [["esperarme", "等我"], ["esperarte", "等你"]]}, {"id": "ayudar", "es": "ayudar", "zh": "帮", "note": "", "off": false, "forms": [["ayudo", "我"], ["ayudas", "你"], ["ayuda", "他/她"]], "clit": [["ayudarme", "帮我"], ["ayudarte", "帮你"]]}, {"id": "ver", "es": "ver", "zh": "看，见", "note": "", "off": false, "clit": [["verme", "见我"], ["verte", "见你"]]}, {"id": "ir", "es": "ir", "zh": "去", "note": "", "off": false}, {"id": "hacer", "es": "hacer", "zh": "做", "note": "", "off": false}]]]}, {"t": "吃的和喝的", "groups": [["吃的", [{"id": "pizza", "es": "pizza", "zh": "披萨", "note": "", "off": false}, {"id": "sushi", "es": "sushi", "zh": "寿司", "note": "", "off": false}, {"id": "pollo", "es": "pollo", "zh": "鸡肉", "note": "", "off": false}, {"id": "chocolate", "es": "chocolate", "zh": "巧克力", "note": "", "off": false}]], ["喝的", [{"id": "agua", "es": "agua", "zh": "水", "note": "", "off": false}, {"id": "té", "es": "té", "zh": "茶", "note": "", "off": false}, {"id": "café", "es": "café", "zh": "咖啡", "note": "", "off": false}]]]}, {"t": "地方", "groups": [["", [{"id": "en casa", "es": "en casa", "zh": "在家", "note": "", "off": false}, {"id": "en Madrid", "es": "en Madrid", "zh": "在马德里", "note": "", "off": false}, {"id": "en España", "es": "en España", "zh": "在西班牙", "note": "", "off": false}, {"id": "aquí", "es": "aquí", "zh": "在这儿", "note": "不说 en aquí", "off": false}]]], "key": ["en", "在……"]}, {"t": "什么时候", "groups": [["", [{"id": "ahora", "es": "ahora", "zh": "现在", "note": "", "off": false}, {"id": "hoy", "es": "hoy", "zh": "今天", "note": "", "off": false}, {"id": "mañana", "es": "mañana", "zh": "明天", "note": "", "off": false}, {"id": "esta noche", "es": "esta noche", "zh": "今天晚上", "note": "", "off": false}]]]}, {"t": "多常", "groups": [["", [{"id": "normalmente", "es": "normalmente", "zh": "平时", "note": "", "off": false}, {"id": "siempre", "es": "siempre", "zh": "总是", "note": "", "off": false}, {"id": "nunca", "es": "nunca", "zh": "从来不", "note": "", "off": false}, {"id": "cada día", "es": "cada día", "zh": "每天", "note": "", "off": false}]]]}, {"t": "其他名词", "groups": [["", [{"id": "tiempo", "es": "tiempo", "zh": "时间", "note": "", "off": false}, {"id": "dinero", "es": "dinero", "zh": "钱", "note": "", "off": false}, {"id": "hambre", "es": "hambre", "zh": "饿", "note": "tengo hambre 我饿了", "off": false}]]]}, {"t": "疑问词", "groups": [["", [{"id": "¿qué?", "es": "¿qué?", "zh": "什么？", "note": "", "off": false}, {"id": "¿dónde?", "es": "¿dónde?", "zh": "哪儿？", "note": "", "off": false}, {"id": "¿cuándo?", "es": "¿cuándo?", "zh": "什么时候？", "note": "", "off": false}, {"id": "¿quién?", "es": "¿quién?", "zh": "谁？", "note": "", "off": false}, {"id": "¿por qué?", "es": "¿por qué?", "zh": "为什么？", "note": "", "off": false}]]]}, {"t": "小词", "groups": [["", [{"id": "no", "es": "no", "zh": "不", "note": "", "off": false}, {"id": "y", "es": "y", "zh": "和", "note": "", "off": false}, {"id": "pero", "es": "pero", "zh": "但是", "note": "", "off": false}, {"id": "o", "es": "o", "zh": "还是，或者", "note": "", "off": false}, {"id": "porque", "es": "porque", "zh": "因为", "note": "", "off": false}, {"id": "algo", "es": "algo", "zh": "（一点）什么", "note": "", "off": false}, {"id": "con", "es": "con", "zh": "跟……一起", "note": "", "off": false}, {"id": "conmigo", "es": "conmigo", "zh": "跟我一起", "note": "", "off": false}, {"id": "contigo", "es": "contigo", "zh": "跟你一起", "note": "", "off": false}]]]}]};
+const KEY = 'vocab.' + DATA.slug + '.known';   // keyed by the Spanish word, so editing the list keeps progress
+const SHARE = 0.25;   // mixed mode: about one word in four is covered, at least one per section
+let known = {}; try { known = JSON.parse(localStorage.getItem(KEY) || '{}') } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(known)) } catch(e) {} };
+const $ = s => document.querySelector(s), page = $('#vl'), list = $('#list');
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const secRows = [];
+let total = 0;
+
+DATA.sections.forEach((s, si) => {
+  const sec = el('section', 'vl-sec'), mine = [];
+  sec.innerHTML = `<div class='mvh'><span class='mvn'>${si+1}<span class='of'>/${DATA.sections.length}</span></span><span class='mvt'>${esc(s.t)}</span></div>`;
+  if (s.key) sec.appendChild(el('div', 'vl-key', `<span class='es'>${esc(s.key[0])}</span><span class='zh'>${esc(s.key[1])}</span>`));
+  s.groups.forEach(([sub, items]) => {
+    if (sub) sec.appendChild(el('div', 'vl-grp', esc(sub)));
+    items.forEach(it => {
+      total++;
+      const r = el('div', 'vl-row');
+      r.appendChild(it.off ? el('div', 'es off', esc(it.es)) : el('div', 'es h-es', esc(it.es)));
+      r.appendChild(el('div', 'zh h-zh', esc(it.zh) + "<span class='tick'>✓</span>"));
+      if (it.forms) {   // 我 / 你 / 他/她 on one line…
+        const f = el('div', 'vl-forms');
+        it.forms.forEach(([e, p]) => f.appendChild(el('span', 'vl-f', `<span class='p'>${p}</span><span class='e h-es'>${esc(e)}</span>`)));
+        r.appendChild(f);
+      }
+      if (it.clit) {    // …and -me / -te on a line of their own
+        const f = el('div', 'vl-forms');
+        it.clit.forEach(([e, z]) => f.appendChild(el('span', 'vl-f cl', `<span class='e h-es'>${esc(e)}</span><span class='p h-zh'>${esc(z || '')}</span>`)));
+        r.appendChild(f);
+      }
+      if (it.note) r.appendChild(el('div', 'vl-note h-any', esc(it.note).replace(/([A-Za-zÀ-ÿ¿?¡!. …]+[A-Za-zÀ-ÿ?…])/g, '<i>$1</i>')));
+      const j = el('div', 'vl-judge');
+      const yes = el('button', 'vl-j', '会了'), no = el('button', 'vl-j', '还不会');
+      yes.type = no.type = 'button';
+      const paint = () => { yes.classList.toggle('on', known[it.id] === true); no.classList.toggle('on', known[it.id] === false); r.classList.toggle('known', known[it.id] === true); };
+      yes.onclick = e => { e.stopPropagation(); known[it.id] = true; save(); paint(); count(); };
+      no.onclick = e => { e.stopPropagation(); known[it.id] = false; save(); paint(); count(); };
+      j.append(yes, no); r.appendChild(j); paint();
+      r.addEventListener('click', () => { if (r.classList.contains('q-es') || r.classList.contains('q-zh')) r.classList.toggle('shown'); });
+      sec.appendChild(r); mine.push([r, it.id]);
+    });
+  });
+  secRows.push(mine.map(x => x[0])); list.appendChild(sec);
+});
+const ids = new Set(DATA.sections.flatMap(s => s.groups.flatMap(g => g[1].map(it => it.id))));
+
+function count() { $('#n').textContent = Object.keys(known).filter(k => known[k] === true && ids.has(k)).length; $('#tot').textContent = total; }
+function clear() { document.querySelectorAll('.vl-row').forEach(r => r.classList.remove('q-es', 'q-zh', 'shown')); }
+function draw() {
+  clear();
+  secRows.forEach(rows => {
+    const k = Math.max(1, Math.round(rows.length * SHARE));
+    [...rows].sort(() => Math.random() - .5).slice(0, k)
+      .forEach(r => r.classList.add(Math.random() < .5 ? 'q-es' : 'q-zh'));
+  });
+}
+function mode(m) {
+  clear();
+  page.classList.toggle('mix', m === 'mix');
+  page.classList.toggle('judge', m === 'es' || m === 'zh');
+  if (m === 'mix') draw();
+  if (m === 'es' || m === 'zh') document.querySelectorAll('.vl-row').forEach(r => r.classList.add('q-' + m));
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('#again').hidden = m !== 'mix';
+  ['#score', '#only', '#reset'].forEach(s => $(s).hidden = !(m === 'es' || m === 'zh'));
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => mode(b.dataset.mode));
+$('#again').onclick = draw;
+$('#only').onclick = () => { page.classList.toggle('only'); $('#only').classList.toggle('on'); };
+$('#reset').onclick = () => { if (confirm('清除所有“会了”的记录？')) { known = {}; save(); location.reload(); } };
+count(); mode('mix');
+</script>
+</body></html>
