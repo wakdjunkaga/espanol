@@ -11,3 +11,5 @@
 2026-11-11 | esta-noche.html
 2026-11-10 | tingyin-blocks1-3.html | Escucha y elige
 2026-11-10 | word-order-bloques-1-2.html | Ordena las palabras
+2026-12-17 | a-que-se-dedican.html
+2026-12-17 | en-una-fiesta.html
