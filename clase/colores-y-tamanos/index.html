@@ -1,0 +1,561 @@
+<!doctype html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex,nofollow'><title>Colores y tamaños</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap'><style>:root{
+  --paper:#e9e7e1;--card:#f4f3ef;--ink:#1a1916;--ink2:#43413b;--muted:#78756c;
+  --rule:#cfcbc1;--rule-soft:#dcd8ce;
+  --red:#bb392a;--blue:#2b5378;--blue-rgb:43,83,120;
+  --tint-rgb:34,94,156;--tint-a:.175;--tint-b:.07;
+  --graph:#6e6f72;--graph-rgb:110,111,114;
+  --deep:#20303a;--deep-ink:#ebe8e1;--deep-dim:#93a1a8;--deep-rule:#3b4c57;
+  --deep-red:#e07a63;
+  --now:#20303a;--now-ink:#ebe8e1;
+  --hl:#d9b45e;--hl-ink:#1a1916;
+
+  --rhythm:30rem;      /* max width of a measure — an instrument, not a console */
+  --measure:47rem;     /* the page column */
+  --reading:19px;      /* reader pages override this from localStorage */
+  --read:"Source Serif 4",Georgia,serif;
+  --app:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --hans:"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  --hanx:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;
+
+  --es-bg:var(--paper);        --es-card:var(--card);
+  --es-panel:var(--card);      --es-instrument:var(--card);
+  --es-ink:var(--ink);         --es-soft:var(--ink2);
+  --es-muted:var(--muted);     --es-rule:var(--rule);
+  --es-gold:var(--hl);         --es-accent:var(--blue);
+  --es-deep:var(--deep);       --es-rec:var(--deep);
+  --es-go:var(--blue);         --es-measure:var(--measure);
+  --es-serif:var(--read);      --es-han:var(--hans);
+  --es-sans:var(--hanx);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16161a;--card:#1e1e24;--ink:#e8e6e0;--ink2:#c2bfb7;--muted:#8b887f;
+  --rule:#33333c;--rule-soft:#282830;
+  --red:#e77a67;--blue:#87afd6;--blue-rgb:135,175,214;
+  --tint-rgb:120,168,214;--tint-a:.20;--tint-b:.085;
+  --graph:#9b9ca0;--graph-rgb:155,156,160;
+  --deep:#242b33;--deep-ink:#e8e6e0;--deep-dim:#98a4ac;--deep-rule:#3a444d;
+  --deep-red:#e77a67;
+  --now:#cfd4d9;--now-ink:#14181c;
+  --hl:#d9b45e;--hl-ink:#14181c;
+}}
+:root[data-theme="dark"]{
+  --paper:#16161a;--card:#1e1e24;--ink:#e8e6e0;--ink2:#c2bfb7;--muted:#8b887f;
+  --rule:#33333c;--rule-soft:#282830;
+  --red:#e77a67;--blue:#87afd6;--blue-rgb:135,175,214;
+  --tint-rgb:120,168,214;--tint-a:.20;--tint-b:.085;
+  --graph:#9b9ca0;--graph-rgb:155,156,160;
+  --deep:#242b33;--deep-ink:#e8e6e0;--deep-dim:#98a4ac;--deep-rule:#3a444d;
+  --deep-red:#e77a67;
+  --now:#cfd4d9;--now-ink:#14181c;
+  --hl:#d9b45e;--hl-ink:#14181c;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--read);font-size:17px;line-height:1.6;padding:0 0 4.5rem;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap,.doc{max-width:var(--measure);margin:0 auto;padding:0 1.4rem}
+
+/* ---- the hand ----------------------------------------------------------- */
+.mk{display:inline-block;background-color:currentColor;vertical-align:middle;
+  pointer-events:none;-webkit-mask-image:var(--m);mask-image:var(--m);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hand{color:var(--red)}
+.field .hand{color:var(--deep-red)}
+.sig{color:var(--blue);line-height:1}
+
+/* ---- masthead ----------------------------------------------------------- */
+.mstrip{background:var(--deep);color:var(--deep-ink);display:flex;
+  justify-content:space-between;gap:1rem;padding:.5rem 1.4rem;
+  font-family:var(--app);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase}
+.mstrip .zh{font-family:var(--hanx);letter-spacing:.2em;text-transform:none}
+.kicker{font-family:var(--hanx);font-size:.78rem;letter-spacing:.22em;
+  color:var(--muted);margin:2.4rem 0 .9rem}
+h1{font-family:var(--hans);font-weight:500;font-size:clamp(1.9rem,7vw,2.5rem);
+  line-height:1.15;letter-spacing:.02em;margin:0;
+  display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.sub{font-family:var(--hanx);font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.rule{border:0;height:1px;background:var(--rule);margin:1.6rem 0 0}
+
+/* ---- movement heads. Arabic, with the count, because a student has to
+       count them and I·II·III reads as a chapter number. ------------------ */
+.mvh{display:flex;align-items:baseline;gap:1.1rem;border-top:2px solid var(--ink);
+  padding-top:.9rem;margin:4.2rem 0 0}
+.mvn{font-family:var(--read);font-variation-settings:"opsz" 60;font-weight:600;
+  font-size:clamp(2.4rem,8vw,3.2rem);line-height:.9;color:var(--ink);
+  letter-spacing:-.02em}
+.mvn .of{font-family:var(--app);font-weight:400;font-size:.85rem;
+  letter-spacing:.04em;color:var(--graph);margin-left:.18rem;vertical-align:super}
+.mvt{font-family:var(--hans);font-weight:700;font-size:clamp(1.5rem,5.4vw,2rem);
+  line-height:1.3;color:var(--ink)}
+
+/* ---- instructions ------------------------------------------------------- */
+/* No card. Generic containment is what made nine exercises look like nine
+   identical homework rows. */
+.how{font-family:var(--hanx);font-size:.95rem;line-height:2.05;color:var(--ink2);
+  max-width:32rem;margin:1.5rem 0 0}
+.how p{margin:0 0 .5rem}
+.how p:last-child{margin:0}
+.how .lead{color:var(--ink)}
+.how b,.how strong{font-weight:500;color:var(--ink);
+  box-shadow:inset 0 -.32em 0 rgba(var(--tint-rgb),.3)}
+.note,.legend{font-family:var(--hanx);font-size:.8rem;line-height:1.95;
+  color:var(--muted);margin:2.2rem 0 0;padding-top:1rem;
+  border-top:1px solid var(--rule);max-width:30rem}
+
+/* ---- controls: square, hairline, never a rounded pill ------------------- */
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:not(.ghost):not(.cal){font-family:var(--hanx);font-size:.9rem;
+  min-height:44px;padding:0 1.1rem;border-radius:2px;
+  border:1px solid var(--rule);background:none;color:var(--ink2);
+  transition:border-color .15s ease,color .15s ease,background .15s ease}
+button:not(.ghost):hover:not(:disabled){border-color:var(--ink2);color:var(--ink)}
+button:not(.ghost):disabled{opacity:.38;cursor:default}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* yellow means live audio, playing or capturing — and nothing else */
+button.playing:not(.ghost),button.rec:not(.ghost){
+  background:var(--hl);border-color:var(--hl);color:var(--hl-ink)}
+button.ghost{border:0;background:none;border-radius:0;padding:.35rem 1px;
+  font-family:var(--hanx);font-size:.85rem;color:var(--blue);min-height:0;
+  border-bottom:1px dotted currentColor}
+button.ghost:disabled{color:var(--muted);opacity:.45;cursor:default}
+button.ghost.on{color:var(--ink);border-bottom-style:solid;
+  border-bottom-color:var(--blue)}
+.btns,.tp{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.4rem 0 0}
+
+/* ---- items -------------------------------------------------------------- */
+.items{margin:2.2rem 0 0}
+.items>.item{padding:1.9rem 0 0;border-top:1px solid var(--rule);
+  background:none;border-radius:0;position:relative}
+.items>.item:first-child{border-top:0;padding-top:1rem}
+.ihd{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  margin:0 0 .8rem}
+.n,.inum{font-family:var(--app);font-size:10.5px;letter-spacing:.16em;
+  color:var(--graph);margin:0}
+.izh,.item>.zh{font-family:var(--hanx);font-size:.82rem;color:var(--muted);
+  margin:0 0 .6rem}
+
+/* ---- the foot ----------------------------------------------------------- */
+.foot,.colophon{margin:3.4rem 0 0;padding-top:1.2rem;
+  border-top:1px solid var(--rule);display:flex;justify-content:space-between;
+  align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.foot .who,.colophon .who{font-family:var(--hanx);font-size:.82rem;
+  letter-spacing:.16em;color:var(--muted)}
+.foot .who span,.colophon .who span{display:block;font-family:var(--app);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--graph);margin-top:.45rem}
+
+/* ---- family marks ------------------------------------------------------- */
+.fmw{display:inline-block;height:1.4em;line-height:1.4em}
+.fm{display:inline-flex;width:30px;height:14px;position:relative;
+  vertical-align:middle;color:var(--graph);gap:1.5px}
+.fm i{background:currentColor}
+.f-pron{align-items:flex-start}
+.f-pron i.c{flex:1;height:8px}
+.f-pron i.tie{position:absolute;left:24%;right:26%;bottom:1px;height:5px;
+  background:none;border:1px solid currentColor;border-top:0;border-radius:0 0 6px 6px}
+.f-song{align-items:flex-end}
+.f-song i.c{flex:1}
+.f-song i.h1{height:14px}.f-song i.h2{height:7px}
+.f-song i.h3{height:10.5px}.f-song i.h4{height:4px}
+.f-talk{flex-direction:column;justify-content:center;gap:3.5px}
+.f-talk i{height:4px;flex:none}
+.f-talk i.t1{width:55%}.f-talk i.t2{width:74%;margin-left:auto}
+.f-read{flex-direction:column;justify-content:center;gap:3px}
+.f-read i{height:2px;flex:none;width:100%;opacity:.85}
+.f-read i.s{width:58%}
+.f-grid{flex-wrap:wrap;gap:1.5px;align-content:center}
+.f-grid i.g{width:6.4px;height:6px;background:none;
+  box-shadow:inset 0 0 0 1px currentColor;opacity:.75}
+.f-grid i.g.on{background:currentColor;box-shadow:none;opacity:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{padding:0 0 1.5rem}
+[hidden]{display:none!important}
+main{max-width:52rem;margin:0 auto;padding:0 .8rem}
+button:not(.ghost):not(.cal){font-size:1rem}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:.7rem 0 0}
+.tabs button:not(.ghost):not(.cal){min-height:46px;padding:0 .3rem}
+.tabs button[aria-pressed=true]:not(.ghost):not(.cal),button.main:not(.ghost):not(.cal){
+  background:var(--deep);border-color:var(--deep);color:var(--deep-ink)}
+button.main:not(.ghost):not(.cal){min-height:50px;padding:0 1.4rem}
+.do{font-family:var(--hanx);font-size:1rem;line-height:1.5;color:var(--ink2);margin:.8rem 0}
+.acts{display:flex;align-items:center;gap:.7rem;margin:1rem 0 0;flex-wrap:wrap}
+.res{font-family:var(--read);font-size:1.4rem;font-weight:600}
+.words{display:flex;flex-wrap:wrap;gap:.5rem;min-height:56px}
+button.w:not(.ghost):not(.cal){font-family:var(--read);font-weight:600;font-size:1.2rem;min-height:52px;
+  padding:0 1rem;border:2px solid #333;border-radius:6px;color:#fff}
+button.w.size:not(.ghost):not(.cal){background:#fff;color:#1c1c24}
+button.w.on:not(.ghost):not(.cal){box-shadow:0 0 0 4px rgba(var(--blue-rgb),.55)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.9rem 0 0}
+.bx{border:2px dashed var(--graph);border-radius:6px;min-height:15rem;padding:.6rem;cursor:pointer}
+.bx h2{font-family:var(--hanx);font-size:1.15rem;font-weight:500;text-align:center;margin:0 0 .6rem}
+.bx .in{display:flex;flex-direction:column;gap:.5rem;align-items:stretch}
+.ready .bx{border-color:var(--blue);border-style:solid}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.nav button:not(.ghost):not(.cal){min-width:56px;font-size:1.2rem}
+.nav span{font-family:var(--app);color:var(--graph)}
+.stage{background:#fff;border:1px solid var(--rule);border-radius:6px;height:min(25vh,17rem);margin:.7rem 0 0;
+  display:flex;align-items:center;justify-content:center;padding:1rem}
+.stage .pair>.pair svg.pic{max-height:19vh}
+.stage .item,.stage .pair{display:flex;align-items:flex-end;justify-content:center;gap:1rem}
+.stage svg.pic{height:var(--h);width:auto!important;max-width:none}
+.stage .one svg.pic{height:min(20vh,13rem)}
+.phrase{font-family:var(--read);font-weight:600;font-size:1.9rem;text-align:center;margin:.7rem 0 0;line-height:1.2}
+.phrase i{font-style:normal;display:inline-block;min-width:4.6em;border-bottom:3px solid var(--graph);text-align:center}
+.phrase.ok i{color:#1f7a45;border-color:#1f7a45}
+.phrase small{display:block;font-family:var(--hanx);font-weight:400;font-size:.95rem;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.8rem 0 0}
+.chips button:not(.ghost):not(.cal){font-family:var(--read);font-size:1.08rem;min-height:46px;padding:0 .1rem}
+.chips button.on:not(.ghost):not(.cal){border:3px solid var(--blue)}
+.shelf{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.3rem;margin:.7rem 0 0}
+.row{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;border-bottom:3px solid #b9965f}
+button.thing:not(.ghost):not(.cal){background:none;border:3px solid transparent;border-radius:8px;height:auto;
+  min-width:0;min-height:0;padding:.25rem;display:flex;justify-content:center;align-items:flex-end}
+button.thing.on:not(.ghost):not(.cal){border-color:var(--blue);background:rgba(var(--blue-rgb),.14)}
+.thing svg.pic{width:auto!important;height:min(11vh,6rem);pointer-events:none}
+.thing.s svg.pic{height:min(5vh,2.7rem)}
+.say{font-family:var(--read);font-style:italic;font-size:1.2rem;color:var(--blue);margin:0}
+@media (min-width:700px){.chips{grid-template-columns:repeat(6,1fr)}.phrase{font-size:2.4rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
+</style></head><body><div class='mstrip'><span class='zh'>阿弟西语研究社</span><span>颜色和大小</span></div><main><div class='tabs'><button data-tab='t1'>¿Cambia?</button><button data-tab='t2'>Completa</button><button data-tab='t3'>¿Cuál es?</button></div><section id='t1'><p class='do'>哪些词会变？先点一个词，再点一个框。</p><div class='words' id='pool'><button class='w' data-w='rojo' data-c='si' data-f='rojo / roja' style='background:#d93a30'>rojo</button><button class='w size' data-w='grande' data-c='no' data-f='grande'>grande</button><button class='w' data-w='azul' data-c='no' data-f='azul' style='background:#2f6fd0'>azul</button><button class='w size' data-w='pequeño' data-c='si' data-f='pequeño / pequeña'>pequeño</button><button class='w' data-w='verde' data-c='no' data-f='verde' style='background:#3a9d53'>verde</button><button class='w' data-w='negro' data-c='si' data-f='negro / negra' style='background:#2f3037'>negro</button></div><div class='boxes'><div class='bx' data-c='no'><h2>不变</h2><div class='in'></div></div><div class='bx' data-c='si'><h2>会变</h2><div class='in'></div></div></div><div class='acts'><button class='main' id='c1'>Comprobar</button><button id='v1'>Vaciar</button><span class='res' id='r1' aria-live='polite'></span><button id='f1' hidden>Ver un / una</button></div></section><section id='t2' hidden><p class='do'>看图，先大声说，再点对的词。有箭头的图：只说箭头指的那个。</p><div class='nav'><button id='p2' aria-label='Anterior'>◀</button><span id='n2'></span><button id='x2' aria-label='Siguiente'>▶</button></div><div class='stage' id='stage'><div class='one' hidden><svg class='pic' viewBox='-2 -2 128 174' style='height:48.0mm;width:35.31mm' stroke='#4a1310' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M22 100H31V150H22ZM84 100H93V150H84Z' fill='#b1271f'/>
+<path d='M20 8Q20 4 24 4T29 8V100H20ZM85 8Q85 4 89 4T94 8V100H85Z' fill='#d93a30'/>
+<path d='M29 16H85V34H29ZM29 46H85V60H29Z' fill='#d93a30'/>
+<path d='M34 21H78' stroke='#f0857b' fill='none'/><path d='M34 51H78' stroke='#f0857b' fill='none'/>
+<path d='M28 114H38V166H28ZM104 114H114V166H104Z' fill='#d93a30'/>
+<path d='M20 90H94L116 108H28Z' fill='#f0857b'/>
+<path d='M28 108H116V118H28Z' fill='#d93a30'/></svg></div><div class='one' hidden><svg class='pic' viewBox='-2 -2 132 154' style='height:43.2mm;width:37.03mm' stroke='#10264d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M16 14V132Q16 146 30 146H120V138H112V120H16Z' fill='#2154a6'/>
+<path d='M24 122H113V139H31Q24 139 24 131Z' fill='#fff' stroke-width='2'/>
+<path d='M31 131H109M31 135H109' stroke='#aab' fill='none' stroke-width='1.6'/>
+<path d='M16 134V18Q16 5 29 5H120V126H30Q16 126 16 138Z' fill='#2f6fd0'/>
+<path d='M34 6V126' stroke='#10264d' fill='none'/>
+<rect x='50' y='26' width='54' height='36' rx='3' fill='#fff' stroke-width='2.2'/>
+<path d='M58 38H96M64 49H90' stroke='#10264d' fill='none'/>
+<path d='M58 108H96' stroke='#86b1f0' fill='none'/></svg></div><div class='one' hidden><svg class='pic' viewBox='-2 -2 208 136' style='height:36.800000000000004mm;width:56.28mm' stroke='#12361d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M44 44H54V106H44ZM150 44H160V106H150Z' fill='#2a7a3e'/>
+<path d='M16 56H29V128H16ZM175 56H188V128H175Z' fill='#3a9d53'/>
+<path d='M36 14H168L198 44H6Z' fill='#8dd19e'/>
+<path d='M50 24H140M36 34H110' stroke='#3a9d53' fill='none'/>
+<path d='M6 44H198V58H6Z' fill='#3a9d53'/></svg></div><div class='pair' hidden><span class='pair'><span class='one'><svg class='pic' viewBox='-2 -2 144 170' style='height:43.2mm;width:36.59mm' stroke='#4d3718' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#4d3718' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#d9b98c' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#d9b98c'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#f0dcbc' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#4d3718'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#d9b98c'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#4d3718' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></span><span class='one'><svg class='arrow' viewBox='0 0 24 26'><path d='M8 1H16V12H23L12 25L1 12H8Z' fill='#1d4fa3'/></svg><svg class='pic' viewBox='-2 -2 144 170' style='height:20.0mm;width:16.94mm' stroke='#4d3718' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#4d3718' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#d9b98c' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#d9b98c'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#f0dcbc' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#4d3718'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#d9b98c'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#4d3718' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></span></span></div><div class='pair' hidden><span class='pair'><span class='one'><svg class='arrow' viewBox='0 0 24 26'><path d='M8 1H16V12H23L12 25L1 12H8Z' fill='#1d4fa3'/></svg><svg class='pic' viewBox='-2 -2 152 126' style='height:40.0mm;width:48.25mm' stroke='#4d3718' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M8 42L40 8H140L108 42Z' fill='#f0dcbc'/>
+<path d='M108 42L140 8V82L108 118Z' fill='#bd9763'/>
+<path d='M8 42H108V118H8Z' fill='#d9b98c'/>
+<path d='M48 42L80 8H98L66 42V62H48Z' fill='#f7efdd' stroke-width='2'/>
+<path d='M80 108V92M74 97L80 90L86 97M94 108V92M88 97L94 90L100 97' fill='none' stroke='#4d3718' stroke-width='2.4'/></svg></span><span class='one'><svg class='pic' viewBox='-2 -2 152 126' style='height:16.0mm;width:19.30mm' stroke='#4d3718' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M8 42L40 8H140L108 42Z' fill='#f0dcbc'/>
+<path d='M108 42L140 8V82L108 118Z' fill='#bd9763'/>
+<path d='M8 42H108V118H8Z' fill='#d9b98c'/>
+<path d='M48 42L80 8H98L66 42V62H48Z' fill='#f7efdd' stroke-width='2'/>
+<path d='M80 108V92M74 97L80 90L86 97M94 108V92M88 97L94 90L100 97' fill='none' stroke='#4d3718' stroke-width='2.4'/></svg></span></span></div><div class='one' hidden><svg class='pic' viewBox='-2 -2 208 126' style='height:36.800000000000004mm;width:60.75mm' stroke='#4a1310' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M26 104H38V118H26ZM166 104H178V118H166Z' fill='#a9773f'/>
+<rect x='24' y='8' width='156' height='78' rx='16' fill='#d93a30'/>
+<path d='M102 10V60' fill='none' stroke='#4a1310'/>
+<path d='M42 20H86M118 20H160' stroke='#f0857b' fill='none'/>
+<rect x='30' y='56' width='73' height='28' rx='9' fill='#f0857b'/>
+<rect x='101' y='56' width='73' height='28' rx='9' fill='#f0857b'/>
+<path d='M24 82H180V106H24Z' fill='#d93a30'/>
+<rect x='5' y='42' width='32' height='66' rx='13' fill='#d93a30'/>
+<rect x='167' y='42' width='32' height='66' rx='13' fill='#d93a30'/>
+<path d='M14 56Q14 50 21 50M176 56Q176 50 183 50' stroke='#f0857b' fill='none'/></svg></div><div class='one' hidden><svg class='pic' viewBox='-2 -2 136 168' style='height:46.400000000000006mm;width:37.56mm' stroke='#08080a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#08080a' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#1c1d22' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#1c1d22'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#2f3037'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#b9bcc8' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#666975'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#666975'/>
+<path d='M32 108H100' fill='none' stroke='#08080a'/>
+<path d='M84 108V121' fill='none' stroke='#08080a' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#08080a' stroke-width='2.4'/></svg></div><div class='one' hidden><svg class='pic' viewBox='-2 -2 136 168' style='height:46.400000000000006mm;width:37.56mm' stroke='#08080a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<g transform='rotate(-10 44 84)'><rect x='8' y='16' width='72' height='134' rx='13' fill='#2f3037'/>
+<rect x='15' y='24' width='29' height='34' rx='8' fill='#666975'/>
+<circle cx='24' cy='34' r='5.5' fill='#0b0b0d' stroke='#dfe2ea' stroke-width='1.8'/>
+<circle cx='35' cy='47' r='5.5' fill='#0b0b0d' stroke='#dfe2ea' stroke-width='1.8'/></g>
+<rect x='48' y='6' width='76' height='152' rx='14' fill='#2f3037' stroke='#fff' stroke-width='7'/>
+<rect x='48' y='6' width='76' height='152' rx='14' fill='#2f3037'/>
+<rect x='56' y='17' width='60' height='130' rx='6' fill='#eef0f5' stroke='none'/>
+<rect x='76' y='20' width='20' height='5' rx='2.5' fill='#111' stroke='none'/>
+<text x='86' y='56' text-anchor='middle' font-family='Arial' font-size='21' font-weight='700' fill='#333' stroke='none'>10:30</text>
+<rect x='62' y='78' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='79' y='78' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='96' y='78' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='62' y='95' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='79' y='95' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='96' y='95' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='62' y='112' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='79' y='112' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><rect x='96' y='112' width='11' height='11' rx='3' fill='#8e94a3' stroke='none'/><path d='M74 140H98' stroke='#555' fill='none' stroke-width='2.6'/></svg></div><div class='one' hidden><svg class='pic' viewBox='-2 -2 228 128' style='height:38.400000000000006mm;width:68.40mm' stroke='#10264d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M18 60H206V92H18Z' fill='#fff'/>
+<rect x='24' y='44' width='50' height='22' rx='10' fill='#fff'/>
+<path d='M34 52Q40 48 48 50' stroke='#b9c0cc' fill='none' stroke-width='2'/>
+<path d='M72 92V62Q74 44 96 46C130 38 170 50 206 48V92Z' fill='#2f6fd0'/>
+<path d='M72 92V62Q74 46 92 46V92Z' fill='#86b1f0'/>
+<path d='M116 58Q142 52 160 60M130 74Q160 68 186 76' stroke='#2154a6' fill='none'/>
+<path d='M14 90H210V104H14Z' fill='#2f6fd0'/>
+<rect x='4' y='8' width='15' height='112' rx='6' fill='#2f6fd0'/>
+<rect x='204' y='38' width='15' height='82' rx='6' fill='#2f6fd0'/>
+<path d='M9.5 18V60' stroke='#86b1f0' fill='none'/></svg></div></div><p class='phrase' id='ph'></p><div class='chips'><button>rojo</button><button>roja</button><button>negro</button><button>negra</button><button>azul</button><button>azula</button><button>verde</button><button>verda</button><button>grande</button><button>granda</button><button>pequeño</button><button>pequeña</button></div><div class='acts'><button class='main' id='c2'>Comprobar</button><span class='res' id='r2' aria-live='polite'></span></div></section><section id='t3' hidden><p class='do'>选一只猫或者一个书包，说出颜色和大小，老师来找。然后交换：老师说，你来点。</p><p class='say'>un gato negro y pequeño</p><div class='two'><div class='shelf'><div class='row'><button class='thing'><svg class='pic' viewBox='-2 -2 144 170' style='height:28mm;width:23.72mm' stroke='#08080a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#08080a' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#2f3037' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#2f3037'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#666975' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#b9bcc8'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#2f3037'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#b9bcc8' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button><button class='thing s'><svg class='pic' viewBox='-2 -2 144 170' style='height:13mm;width:11.01mm' stroke='#4a1310' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#4a1310' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#d93a30' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#d93a30'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#f0857b' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#4a1310'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#d93a30'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#4a1310' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button><button class='thing'><svg class='pic' viewBox='-2 -2 144 170' style='height:28mm;width:23.72mm' stroke='#12361d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#12361d' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#3a9d53' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#3a9d53'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#8dd19e' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#12361d'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#3a9d53'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#12361d' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button><button class='thing s'><svg class='pic' viewBox='-2 -2 144 170' style='height:13mm;width:11.01mm' stroke='#10264d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#10264d' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#2f6fd0' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#2f6fd0'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#86b1f0' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#10264d'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#2f6fd0'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#10264d' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button></div><div class='row'><button class='thing s'><svg class='pic' viewBox='-2 -2 144 170' style='height:13mm;width:11.01mm' stroke='#12361d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#12361d' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#3a9d53' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#3a9d53'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#8dd19e' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#12361d'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#3a9d53'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#12361d' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button><button class='thing'><svg class='pic' viewBox='-2 -2 144 170' style='height:28mm;width:23.72mm' stroke='#10264d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#10264d' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#2f6fd0' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#2f6fd0'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#86b1f0' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#10264d'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#2f6fd0'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#10264d' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button><button class='thing s'><svg class='pic' viewBox='-2 -2 144 170' style='height:13mm;width:11.01mm' stroke='#08080a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#08080a' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#2f3037' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#2f3037'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#666975' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#b9bcc8'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#2f3037'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#b9bcc8' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button><button class='thing'><svg class='pic' viewBox='-2 -2 144 170' style='height:28mm;width:23.72mm' stroke='#4a1310' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#4a1310' stroke-width='18'/>
+<path d='M96 150C142 152 134 112 119 98' fill='none' stroke='#d93a30' stroke-width='12.5'/>
+<path d='M70 74C100 76 110 122 105 156Q104 162 96 162H44Q36 162 35 156C30 122 40 76 70 74Z' fill='#d93a30'/>
+<ellipse cx='70' cy='108' rx='17' ry='20' fill='#f0857b' stroke='none'/>
+<path d='M59 161V138M81 161V138' fill='none' stroke='#4a1310'/>
+<path d='M27 54L24 14Q24 7 31 10L53 25Q70 20 87 25L109 10Q116 7 116 14L113 54C114 80 94 92 70 92S26 80 27 54Z' fill='#d93a30'/>
+<path d='M33 32L32 20L43 28ZM107 32L108 20L97 28Z' fill='#f3a6ad' stroke='none'/>
+<ellipse cx='51' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='89' cy='54' rx='9' ry='10' fill='#ffe58a' stroke-width='2'/>
+<ellipse cx='52' cy='55' rx='4' ry='7' fill='#111' stroke='none'/><ellipse cx='88' cy='55' rx='4' ry='7' fill='#111' stroke='none'/>
+<circle cx='54' cy='51' r='2' fill='#fff' stroke='none'/><circle cx='90' cy='51' r='2' fill='#fff' stroke='none'/>
+<path d='M65 66H75L70 72Z' fill='#f3a6ad' stroke='none'/>
+<path d='M70 72V75Q66 81 60 78M70 75Q74 81 80 78' fill='none' stroke='#4a1310' stroke-width='2.2'/>
+<path d='M36 68L8 63M36 74L9 77M104 68L132 63M104 74L131 77' fill='none' stroke='#8b8e99' stroke-width='2'/></svg></button></div></div><div class='shelf'><div class='row'><button class='thing s'><svg class='pic' viewBox='-2 -2 136 168' style='height:13mm;width:10.52mm' stroke='#10264d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#10264d' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#2154a6' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#2154a6'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#2f6fd0'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#10264d' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#86b1f0'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#86b1f0'/>
+<path d='M32 108H100' fill='none' stroke='#10264d'/>
+<path d='M84 108V121' fill='none' stroke='#10264d' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#10264d' stroke-width='2.4'/></svg></button><button class='thing'><svg class='pic' viewBox='-2 -2 136 168' style='height:28mm;width:22.67mm' stroke='#4a1310' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#4a1310' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#b1271f' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#b1271f'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#d93a30'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#4a1310' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#f0857b'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#f0857b'/>
+<path d='M32 108H100' fill='none' stroke='#4a1310'/>
+<path d='M84 108V121' fill='none' stroke='#4a1310' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#4a1310' stroke-width='2.4'/></svg></button><button class='thing s'><svg class='pic' viewBox='-2 -2 136 168' style='height:13mm;width:10.52mm' stroke='#08080a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#08080a' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#1c1d22' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#1c1d22'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#2f3037'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#b9bcc8' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#666975'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#666975'/>
+<path d='M32 108H100' fill='none' stroke='#08080a'/>
+<path d='M84 108V121' fill='none' stroke='#08080a' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#08080a' stroke-width='2.4'/></svg></button><button class='thing'><svg class='pic' viewBox='-2 -2 136 168' style='height:28mm;width:22.67mm' stroke='#12361d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#12361d' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#2a7a3e' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#2a7a3e'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#3a9d53'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#12361d' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#8dd19e'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#8dd19e'/>
+<path d='M32 108H100' fill='none' stroke='#12361d'/>
+<path d='M84 108V121' fill='none' stroke='#12361d' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#12361d' stroke-width='2.4'/></svg></button></div><div class='row'><button class='thing'><svg class='pic' viewBox='-2 -2 136 168' style='height:28mm;width:22.67mm' stroke='#08080a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#08080a' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#1c1d22' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#1c1d22'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#2f3037'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#b9bcc8' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#666975'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#666975'/>
+<path d='M32 108H100' fill='none' stroke='#08080a'/>
+<path d='M84 108V121' fill='none' stroke='#08080a' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#08080a' stroke-width='2.4'/></svg></button><button class='thing s'><svg class='pic' viewBox='-2 -2 136 168' style='height:13mm;width:10.52mm' stroke='#12361d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#12361d' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#2a7a3e' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#2a7a3e'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#3a9d53'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#12361d' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#8dd19e'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#8dd19e'/>
+<path d='M32 108H100' fill='none' stroke='#12361d'/>
+<path d='M84 108V121' fill='none' stroke='#12361d' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#12361d' stroke-width='2.4'/></svg></button><button class='thing'><svg class='pic' viewBox='-2 -2 136 168' style='height:28mm;width:22.67mm' stroke='#10264d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#10264d' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#2154a6' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#2154a6'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#2f6fd0'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#10264d' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#86b1f0'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#86b1f0'/>
+<path d='M32 108H100' fill='none' stroke='#10264d'/>
+<path d='M84 108V121' fill='none' stroke='#10264d' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#10264d' stroke-width='2.4'/></svg></button><button class='thing s'><svg class='pic' viewBox='-2 -2 136 168' style='height:13mm;width:10.52mm' stroke='#4a1310' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#4a1310' stroke-width='10'/>
+<path d='M50 24V14Q50 5 66 5T82 14V24' fill='none' stroke='#b1271f' stroke-width='5'/>
+<path d='M22 82Q4 86 6 112V138Q8 146 22 146ZM110 82Q128 86 126 112V138Q124 146 110 146Z' fill='#b1271f'/>
+<path d='M18 66Q18 20 66 20T114 66V146Q114 160 100 160H32Q18 160 18 146Z' fill='#d93a30'/>
+<path d='M30 78V62Q32 34 66 34T102 62V78' fill='none' stroke='#4a1310' stroke-dasharray='5 5'/>
+<path d='M30 50Q36 32 54 28' fill='none' stroke='#f0857b'/>
+<rect x='32' y='92' width='68' height='52' rx='10' fill='#f0857b'/>
+<path d='M32 108H100' fill='none' stroke='#4a1310'/>
+<path d='M84 108V121' fill='none' stroke='#4a1310' stroke-width='4.5'/>
+<circle cx='66' cy='64' r='9' fill='#fff' stroke-width='2.2'/>
+<path d='M61 64L65 68L72 60' fill='none' stroke='#4a1310' stroke-width='2.4'/></svg></button></div></div></div></section></main><script>const I=[{"n": "una silla", "f": "roja", "zh": "椅子"}, {"n": "un libro", "f": "azul", "zh": "书"}, {"n": "una mesa", "f": "verde", "zh": "桌子"}, {"n": "un gato", "f": "pequeño", "zh": "猫"}, {"n": "una caja", "f": "grande", "zh": "箱子"}, {"n": "un sofá", "f": "rojo", "zh": "沙发"}, {"n": "una mochila", "f": "negra", "zh": "书包"}, {"n": "un móvil", "f": "negro", "zh": "手机"}, {"n": "una cama", "f": "azul", "zh": "床"}];
+const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
+/* tabs */
+const tab = t => { all("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === t));
+  all("section").forEach(s => s.hidden = s.id !== t); };
+all("[data-tab]").forEach(b => b.onclick = () => tab(b.dataset.tab)); tab("t1");
+/* 1: sort. Tap a word, then a box; tapping a word in a box and then the other box moves it. */
+let w = null;
+const pick = x => { w = x; all(".w").forEach(b => b.classList.toggle("on", b === w));
+  $("t1").classList.toggle("ready", !!w); };
+const fresh = () => { $("r1").textContent = ""; $("c1").disabled = !!$("pool").children.length;
+  $("f1").hidden = true; all(".w").forEach(b => b.textContent = b.dataset.w); };
+all(".w").forEach(b => b.onclick = e => { e.stopPropagation(); pick(w === b ? null : b); });
+all(".bx").forEach(b => b.onclick = () => { if (!w) return; b.querySelector(".in").append(w); pick(null); fresh(); });
+$("c1").onclick = () => { const n = all(".w").filter(b => b.closest(".bx").dataset.c === b.dataset.c).length;
+  $("r1").textContent = n + " / 6" + (n === 6 ? " ¡Muy bien!" : ""); $("f1").hidden = n < 6; };
+$("f1").onclick = () => all(".w").forEach(b => b.textContent = b.dataset.f);
+$("v1").onclick = () => { all(".w").forEach(b => $("pool").append(b)); pick(null); fresh(); };
+fresh();
+/* 2: complete. One picture at a time. */
+let i = 0; const got = I.map(() => ({ a: "", ok: false }));
+function p2() {
+  all("#stage>div").forEach((d, k) => d.hidden = k !== i);
+  $("n2").textContent = (i + 1) + " / " + I.length;
+  $("ph").className = "phrase" + (got[i].ok ? " ok" : "");
+  $("ph").innerHTML = I[i].n + " <i>" + (got[i].a || "&nbsp;") + "</i><small>" + I[i].zh + "</small>";
+  all(".chips button").forEach(b => b.classList.toggle("on", b.textContent === got[i].a));
+  $("c2").disabled = !got[i].a || got[i].ok; $("r2").textContent = got[i].ok ? "¡Sí!" : "";
+}
+all(".chips button").forEach(b => b.onclick = () => { got[i] = { a: b.textContent, ok: false }; p2(); });
+$("c2").onclick = () => { got[i].ok = got[i].a === I[i].f; p2(); if (!got[i].ok) $("r2").textContent = "No… 再想想"; };
+$("p2").onclick = () => { i = (i + I.length - 1) % I.length; p2(); };
+$("x2").onclick = () => { i = (i + 1) % I.length; p2(); };
+p2();
+/* 3: which one? Tap to point. */
+all(".thing").forEach(b => b.onclick = () => { const on = b.classList.contains("on");
+  all(".thing").forEach(x => x.classList.remove("on")); if (!on) b.classList.add("on"); });
+</script></body></html>
