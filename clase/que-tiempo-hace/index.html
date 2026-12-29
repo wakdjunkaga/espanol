@@ -1,0 +1,576 @@
+<!doctype html><html lang='zh'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex,nofollow'><title>¿Qué tiempo hace hoy?</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap'><style>:root{
+  --paper:#e9e7e1;--card:#f4f3ef;--ink:#1a1916;--ink2:#43413b;--muted:#78756c;
+  --rule:#cfcbc1;--rule-soft:#dcd8ce;
+  --red:#bb392a;--blue:#2b5378;--blue-rgb:43,83,120;
+  --tint-rgb:34,94,156;--tint-a:.175;--tint-b:.07;
+  --graph:#6e6f72;--graph-rgb:110,111,114;
+  --deep:#20303a;--deep-ink:#ebe8e1;--deep-dim:#93a1a8;--deep-rule:#3b4c57;
+  --deep-red:#e07a63;
+  --now:#20303a;--now-ink:#ebe8e1;
+  --hl:#d9b45e;--hl-ink:#1a1916;
+
+  --rhythm:30rem;      /* max width of a measure — an instrument, not a console */
+  --measure:47rem;     /* the page column */
+  --reading:19px;      /* reader pages override this from localStorage */
+  --read:"Source Serif 4",Georgia,serif;
+  --app:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --hans:"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  --hanx:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;
+
+  --es-bg:var(--paper);        --es-card:var(--card);
+  --es-panel:var(--card);      --es-instrument:var(--card);
+  --es-ink:var(--ink);         --es-soft:var(--ink2);
+  --es-muted:var(--muted);     --es-rule:var(--rule);
+  --es-gold:var(--hl);         --es-accent:var(--blue);
+  --es-deep:var(--deep);       --es-rec:var(--deep);
+  --es-go:var(--blue);         --es-measure:var(--measure);
+  --es-serif:var(--read);      --es-han:var(--hans);
+  --es-sans:var(--hanx);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16161a;--card:#1e1e24;--ink:#e8e6e0;--ink2:#c2bfb7;--muted:#8b887f;
+  --rule:#33333c;--rule-soft:#282830;
+  --red:#e77a67;--blue:#87afd6;--blue-rgb:135,175,214;
+  --tint-rgb:120,168,214;--tint-a:.20;--tint-b:.085;
+  --graph:#9b9ca0;--graph-rgb:155,156,160;
+  --deep:#242b33;--deep-ink:#e8e6e0;--deep-dim:#98a4ac;--deep-rule:#3a444d;
+  --deep-red:#e77a67;
+  --now:#cfd4d9;--now-ink:#14181c;
+  --hl:#d9b45e;--hl-ink:#14181c;
+}}
+:root[data-theme="dark"]{
+  --paper:#16161a;--card:#1e1e24;--ink:#e8e6e0;--ink2:#c2bfb7;--muted:#8b887f;
+  --rule:#33333c;--rule-soft:#282830;
+  --red:#e77a67;--blue:#87afd6;--blue-rgb:135,175,214;
+  --tint-rgb:120,168,214;--tint-a:.20;--tint-b:.085;
+  --graph:#9b9ca0;--graph-rgb:155,156,160;
+  --deep:#242b33;--deep-ink:#e8e6e0;--deep-dim:#98a4ac;--deep-rule:#3a444d;
+  --deep-red:#e77a67;
+  --now:#cfd4d9;--now-ink:#14181c;
+  --hl:#d9b45e;--hl-ink:#14181c;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--read);font-size:17px;line-height:1.6;padding:0 0 4.5rem;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap,.doc{max-width:var(--measure);margin:0 auto;padding:0 1.4rem}
+
+/* ---- the hand ----------------------------------------------------------- */
+.mk{display:inline-block;background-color:currentColor;vertical-align:middle;
+  pointer-events:none;-webkit-mask-image:var(--m);mask-image:var(--m);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hand{color:var(--red)}
+.field .hand{color:var(--deep-red)}
+.sig{color:var(--blue);line-height:1}
+
+/* ---- masthead ----------------------------------------------------------- */
+.mstrip{background:var(--deep);color:var(--deep-ink);display:flex;
+  justify-content:space-between;gap:1rem;padding:.5rem 1.4rem;
+  font-family:var(--app);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase}
+.mstrip .zh{font-family:var(--hanx);letter-spacing:.2em;text-transform:none}
+.kicker{font-family:var(--hanx);font-size:.78rem;letter-spacing:.22em;
+  color:var(--muted);margin:2.4rem 0 .9rem}
+h1{font-family:var(--hans);font-weight:500;font-size:clamp(1.9rem,7vw,2.5rem);
+  line-height:1.15;letter-spacing:.02em;margin:0;
+  display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.sub{font-family:var(--hanx);font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.rule{border:0;height:1px;background:var(--rule);margin:1.6rem 0 0}
+
+/* ---- movement heads. Arabic, with the count, because a student has to
+       count them and I·II·III reads as a chapter number. ------------------ */
+.mvh{display:flex;align-items:baseline;gap:1.1rem;border-top:2px solid var(--ink);
+  padding-top:.9rem;margin:4.2rem 0 0}
+.mvn{font-family:var(--read);font-variation-settings:"opsz" 60;font-weight:600;
+  font-size:clamp(2.4rem,8vw,3.2rem);line-height:.9;color:var(--ink);
+  letter-spacing:-.02em}
+.mvn .of{font-family:var(--app);font-weight:400;font-size:.85rem;
+  letter-spacing:.04em;color:var(--graph);margin-left:.18rem;vertical-align:super}
+.mvt{font-family:var(--hans);font-weight:700;font-size:clamp(1.5rem,5.4vw,2rem);
+  line-height:1.3;color:var(--ink)}
+
+/* ---- instructions ------------------------------------------------------- */
+/* No card. Generic containment is what made nine exercises look like nine
+   identical homework rows. */
+.how{font-family:var(--hanx);font-size:.95rem;line-height:2.05;color:var(--ink2);
+  max-width:32rem;margin:1.5rem 0 0}
+.how p{margin:0 0 .5rem}
+.how p:last-child{margin:0}
+.how .lead{color:var(--ink)}
+.how b,.how strong{font-weight:500;color:var(--ink);
+  box-shadow:inset 0 -.32em 0 rgba(var(--tint-rgb),.3)}
+.note,.legend{font-family:var(--hanx);font-size:.8rem;line-height:1.95;
+  color:var(--muted);margin:2.2rem 0 0;padding-top:1rem;
+  border-top:1px solid var(--rule);max-width:30rem}
+
+/* ---- controls: square, hairline, never a rounded pill ------------------- */
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:not(.ghost):not(.cal){font-family:var(--hanx);font-size:.9rem;
+  min-height:44px;padding:0 1.1rem;border-radius:2px;
+  border:1px solid var(--rule);background:none;color:var(--ink2);
+  transition:border-color .15s ease,color .15s ease,background .15s ease}
+button:not(.ghost):hover:not(:disabled){border-color:var(--ink2);color:var(--ink)}
+button:not(.ghost):disabled{opacity:.38;cursor:default}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* yellow means live audio, playing or capturing — and nothing else */
+button.playing:not(.ghost),button.rec:not(.ghost){
+  background:var(--hl);border-color:var(--hl);color:var(--hl-ink)}
+button.ghost{border:0;background:none;border-radius:0;padding:.35rem 1px;
+  font-family:var(--hanx);font-size:.85rem;color:var(--blue);min-height:0;
+  border-bottom:1px dotted currentColor}
+button.ghost:disabled{color:var(--muted);opacity:.45;cursor:default}
+button.ghost.on{color:var(--ink);border-bottom-style:solid;
+  border-bottom-color:var(--blue)}
+.btns,.tp{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.4rem 0 0}
+
+/* ---- items -------------------------------------------------------------- */
+.items{margin:2.2rem 0 0}
+.items>.item{padding:1.9rem 0 0;border-top:1px solid var(--rule);
+  background:none;border-radius:0;position:relative}
+.items>.item:first-child{border-top:0;padding-top:1rem}
+.ihd{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  margin:0 0 .8rem}
+.n,.inum{font-family:var(--app);font-size:10.5px;letter-spacing:.16em;
+  color:var(--graph);margin:0}
+.izh,.item>.zh{font-family:var(--hanx);font-size:.82rem;color:var(--muted);
+  margin:0 0 .6rem}
+
+/* ---- the foot ----------------------------------------------------------- */
+.foot,.colophon{margin:3.4rem 0 0;padding-top:1.2rem;
+  border-top:1px solid var(--rule);display:flex;justify-content:space-between;
+  align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.foot .who,.colophon .who{font-family:var(--hanx);font-size:.82rem;
+  letter-spacing:.16em;color:var(--muted)}
+.foot .who span,.colophon .who span{display:block;font-family:var(--app);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--graph);margin-top:.45rem}
+
+/* ---- family marks ------------------------------------------------------- */
+.fmw{display:inline-block;height:1.4em;line-height:1.4em}
+.fm{display:inline-flex;width:30px;height:14px;position:relative;
+  vertical-align:middle;color:var(--graph);gap:1.5px}
+.fm i{background:currentColor}
+.f-pron{align-items:flex-start}
+.f-pron i.c{flex:1;height:8px}
+.f-pron i.tie{position:absolute;left:24%;right:26%;bottom:1px;height:5px;
+  background:none;border:1px solid currentColor;border-top:0;border-radius:0 0 6px 6px}
+.f-song{align-items:flex-end}
+.f-song i.c{flex:1}
+.f-song i.h1{height:14px}.f-song i.h2{height:7px}
+.f-song i.h3{height:10.5px}.f-song i.h4{height:4px}
+.f-talk{flex-direction:column;justify-content:center;gap:3.5px}
+.f-talk i{height:4px;flex:none}
+.f-talk i.t1{width:55%}.f-talk i.t2{width:74%;margin-left:auto}
+.f-read{flex-direction:column;justify-content:center;gap:3px}
+.f-read i{height:2px;flex:none;width:100%;opacity:.85}
+.f-read i.s{width:58%}
+.f-grid{flex-wrap:wrap;gap:1.5px;align-content:center}
+.f-grid i.g{width:6.4px;height:6px;background:none;
+  box-shadow:inset 0 0 0 1px currentColor;opacity:.75}
+.f-grid i.g.on{background:currentColor;box-shadow:none;opacity:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--z:1}
+body{padding:0 0 1.5rem}
+[hidden]{display:none!important}
+main{max-width:46rem;margin:0 auto;padding:0 1rem}
+h1{font-family:var(--read);font-weight:600;font-size:1.4rem;margin:.6rem 0 0}
+button:not(.ghost):not(.cal){font-size:1rem;padding:0 1rem}
+button.main:not(.ghost):not(.cal){background:var(--deep);border-color:var(--deep);
+  color:var(--deep-ink);min-height:52px;padding:0 1.6rem;font-size:1.1rem}
+button.main:not(.ghost):not(.cal):hover:not(:disabled){color:var(--deep-ink)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:.5rem 0 0}
+.tabs button:not(.ghost):not(.cal){min-height:48px;letter-spacing:.06em}
+.tabs button[aria-pressed=true]:not(.ghost):not(.cal){background:var(--deep);
+  border-color:var(--deep);color:var(--deep-ink)}
+.status{font-family:var(--hanx);font-size:.8rem;color:var(--muted)}
+.status.warn{background:var(--deep);color:var(--deep-ink);padding:.35rem .7rem;font-size:.9rem;
+  display:block;margin:.6rem 0 0}
+.do{font-family:var(--hanx);font-size:calc(.98rem*var(--z));line-height:1.5;
+  color:var(--ink2);margin:.7rem 0 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.6rem 0 0}
+.nav button:not(.ghost):not(.cal){min-width:56px;font-size:1.2rem}
+.nav .c{font-family:var(--app);color:var(--graph);text-align:center;font-size:.95rem}
+.nav .c b{font-family:var(--read);font-size:1.3rem;color:var(--ink);font-weight:600;display:block;line-height:1.2}
+.tile{display:inline-block;width:72px;height:72px;background:#f8f7f3;border:1px solid var(--rule);
+  border-radius:3px;padding:6px;flex:none}
+.tile svg,.piece svg,.slot svg,.ghost-piece svg{display:block;width:100%;height:100%;pointer-events:none}
+.big.tile{width:124px;height:124px}
+
+#hablar{text-align:center}
+#hablar .do{text-align:left}
+.city{font-family:var(--read);font-weight:600;font-size:calc(2.9rem*var(--z));line-height:1.05;margin:1.1rem 0 0}
+.city-zh{font-family:var(--hanx);color:var(--muted);font-size:calc(1.15rem*var(--z));margin:.3rem 0 0}
+.frame{font-family:var(--read);font-style:italic;font-size:calc(1.55rem*var(--z));line-height:1.3;
+  margin:1rem 0 1.2rem;color:var(--blue)}
+.icons{display:flex;justify-content:center;align-items:flex-end;gap:.6rem}
+.temp{font-family:var(--read);font-weight:600;font-size:calc(3.2rem*var(--z));line-height:1;margin:.6rem 0 0 .3rem}
+.say{font-family:var(--read);font-size:calc(1.45rem*var(--z));line-height:1.35;margin:.5rem 0 .9rem}
+.season{font-family:var(--read);font-weight:600;font-size:calc(1.45rem*var(--z));line-height:1.35;margin:0}
+.season .zh{font-family:var(--hanx);font-weight:400;font-size:.75em;color:var(--muted)}
+
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.7rem 0 0;align-items:end}
+.name{font-family:var(--read);font-weight:600;font-size:calc(1.12rem*var(--z));line-height:1.15;
+  text-align:center;display:flex;flex-direction:column;margin:0 0 .4rem}
+.name span{font-family:var(--hanx);font-weight:400;font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.piece,.slot{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+button.slot:not(.ghost):not(.cal){display:block;width:100%;max-width:150px;margin:0 auto;aspect-ratio:1;
+  padding:8px;border:2px dashed var(--graph);background:none}
+button.slot.full:not(.ghost):not(.cal){background:#f8f7f3;border-style:solid;border-color:var(--rule)}
+button.slot.open:not(.ghost):not(.cal){border-color:var(--blue);border-style:dashed}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.8rem 0 0;padding:.7rem 0 0;border-top:1px solid var(--rule)}
+button.piece:not(.ghost):not(.cal){width:70px;height:70px;padding:5px;background:#f8f7f3;border:2px solid var(--rule)}
+button.piece.held:not(.ghost):not(.cal),button.slot.held:not(.ghost):not(.cal),
+button.slot.over:not(.ghost):not(.cal){border:3px solid var(--blue);border-style:solid;
+  box-shadow:0 0 0 3px rgba(var(--blue-rgb),.3)}
+.ghost-piece{position:fixed;left:0;top:0;width:88px;height:88px;z-index:9;pointer-events:none;
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.35))}
+.acts{display:flex;align-items:center;gap:.7rem;margin:1rem 0 0;flex-wrap:wrap}
+.result{font-family:var(--read);font-size:1.25rem;min-height:1.6em}
+.result b{font-size:1.6rem}
+.voice{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.9rem 0 0;padding:.8rem 0 0;border-top:1px solid var(--rule)}
+.voice label{display:flex;align-items:center;gap:.5rem;font-family:var(--app);font-size:.8rem;color:var(--graph)}
+.voice input{width:7rem;accent-color:var(--blue);height:32px}
+.voice-msg{font-family:var(--hanx);font-size:.9rem;margin:0;flex-basis:100%}
+.voice-msg:empty{display:none}
+
+.p-list{list-style:none;margin:1rem 0 0;padding:0}
+.p-list li{display:flex;gap:.9rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--rule)}
+.p-list p{margin:0;font-family:var(--read);font-size:calc(1.5rem*var(--z));line-height:1.25}
+.p-help{font-size:.95rem;color:var(--ink2);line-height:1.45;border-top:1px solid var(--rule);padding-top:.8rem;margin:0}
+.bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.3rem 0 0;padding:.7rem 0 0;border-top:1px solid var(--rule)}
+.bar a{font-family:var(--app);font-size:.7rem;color:var(--muted);margin-left:auto}
+@media (min-width:700px){
+  .city{font-size:calc(4.2rem*var(--z))}
+  .frame{font-size:calc(2.2rem*var(--z))}
+  .say,.season{font-size:calc(1.9rem*var(--z))}
+  .name{font-size:calc(1.6rem*var(--z))}
+  main{max-width:54rem}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:2rem;margin-top:.8rem}
+  .head h1,.head .tabs{margin:0}
+  .tabs{width:20rem}
+  .icons .big.tile{width:140px;height:140px}
+  .city{margin-top:.6rem}
+  .city-zh{margin-top:.1rem}
+  .frame{margin:.5rem 0 .8rem}
+  .name span{font-size:1rem}
+  button.piece:not(.ghost):not(.cal){width:88px;height:88px}
+}
+</style></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><symbol id='i-sol' viewBox='0 0 64 64'><circle cx='32' cy='32' r='13.5' fill='#f0962e' stroke='#c26a10' stroke-width='2.4'/><path d='M52.0 32.0L60.0 32.0M46.1 46.1L51.8 51.8M32.0 52.0L32.0 60.0M17.9 46.1L12.2 51.8M12.0 32.0L4.0 32.0M17.9 17.9L12.2 12.2M32.0 12.0L32.0 4.0M46.1 17.9L51.8 12.2' stroke='#e0801a' stroke-width='4.6' stroke-linecap='round'/></symbol><symbol id='i-nubes' viewBox='0 0 64 64'><g transform='translate(17 -5) scale(.8)'><path d='M17 44a10 10 0 0 1-1-20 14 14 0 0 1 27-4 12 12 0 0 1 5 24z' fill='#8d9aa4' stroke='#4d5a64' stroke-width='2.4' stroke-linejoin='round' /></g><g transform='translate(-2 7)'><path d='M17 46a10 10 0 0 1-1-20 14 14 0 0 1 27-4 12 12 0 0 1 5 24z' fill='#cfd6db' stroke='#4d5a64' stroke-width='2.4' stroke-linejoin='round' /></g></symbol><symbol id='i-lluvia' viewBox='0 0 64 64'><path d='M17 38a10 10 0 0 1-1-20 14 14 0 0 1 27-4 12 12 0 0 1 5 24z' fill='#aab6bf' stroke='#4d5a64' stroke-width='2.4' stroke-linejoin='round' /><path transform='translate(19 49) scale(1)' fill='#2f7fc1' d='M0-6C3-1.5 4.2 .4 4.2 2.4a4.2 4.2 0 0 1-8.4 0C-4.2 .4-3-1.5 0-6z'/><path transform='translate(32 54) scale(1)' fill='#2f7fc1' d='M0-6C3-1.5 4.2 .4 4.2 2.4a4.2 4.2 0 0 1-8.4 0C-4.2 .4-3-1.5 0-6z'/><path transform='translate(45 49) scale(1)' fill='#2f7fc1' d='M0-6C3-1.5 4.2 .4 4.2 2.4a4.2 4.2 0 0 1-8.4 0C-4.2 .4-3-1.5 0-6z'/></symbol><symbol id='i-nieve' viewBox='0 0 64 64'><path d='M17 36a10 10 0 0 1-1-20 14 14 0 0 1 27-4 12 12 0 0 1 5 24z' fill='#e3eaef' stroke='#4d5a64' stroke-width='2.4' stroke-linejoin='round' /><path d='M17.0 43.5L17.0 54.5M12.2 46.2L21.8 51.8M12.2 51.8L21.8 46.2' stroke='#3f86c4' stroke-width='2.4' stroke-linecap='round' fill='none'/><path d='M32.0 49.5L32.0 60.5M27.2 52.2L36.8 57.8M27.2 57.8L36.8 52.2' stroke='#3f86c4' stroke-width='2.4' stroke-linecap='round' fill='none'/><path d='M47.0 43.5L47.0 54.5M42.2 46.2L51.8 51.8M42.2 51.8L51.8 46.2' stroke='#3f86c4' stroke-width='2.4' stroke-linecap='round' fill='none'/></symbol><symbol id='i-viento' viewBox='0 0 64 64'><g fill='none' stroke='#3f7f8c' stroke-width='4.4' stroke-linecap='round'><path d='M6 25h32a8 8 0 1 0-7.6-10.5'/><path d='M6 36h45a7.5 7.5 0 1 1-7 10.2'/><path d='M6 47h23a6 6 0 1 1-5.6 8.2'/></g></symbol><symbol id='i-calor' viewBox='0 0 64 64'><circle cx='30' cy='35' r='21' fill='#ef8a4c' stroke='#a84d18' stroke-width='2.4'/><path d='M17 30l7 2.6-7 2.6M43 30l-7 2.6 7 2.6' fill='none' stroke='#3a2a20' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M22 42h16c0 5-3 6.500-8 6.500s-8-1.500-8-6.500z' fill='#7a2f1c' stroke='#3a2a20' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M27 47v5.500a4 4 0 0 0 8 0V47z' fill='#f3b3a4' stroke='#3a2a20' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path transform='translate(54 16) scale(1.25)' fill='#2f7fc1' d='M0-6C3-1.5 4.2 .4 4.2 2.4a4.2 4.2 0 0 1-8.4 0C-4.2 .4-3-1.5 0-6z'/><path transform='translate(14 19) scale(1.05)' fill='#2f7fc1' d='M0-6C3-1.5 4.2 .4 4.2 2.4a4.2 4.2 0 0 1-8.4 0C-4.2 .4-3-1.5 0-6z'/><path transform='translate(57 35) scale(1.0)' fill='#2f7fc1' d='M0-6C3-1.5 4.2 .4 4.2 2.4a4.2 4.2 0 0 1-8.4 0C-4.2 .4-3-1.5 0-6z'/></symbol><symbol id='i-frio' viewBox='0 0 64 64'><circle cx='32' cy='33' r='19' fill='#a9d3f0' stroke='#2f6690' stroke-width='2.4'/><path d='M12.500 26C13 11 51 11 51.500 26z' fill='#3d6fa3' stroke='#234a70' stroke-width='2.4' stroke-linejoin='round'/><rect x='10' y='22.500' width='44' height='7' rx='3.500' fill='#dfe9f1' stroke='#234a70' stroke-width='2.4'/><circle cx='32' cy='10' r='5' fill='#dfe9f1' stroke='#234a70' stroke-width='2.4'/><circle cx='24.500' cy='35' r='2.300' fill='#22384a'/><circle cx='39.500' cy='35' r='2.300' fill='#22384a'/><path d='M23 43l3-2.500 3 2.500 3-2.500 3 2.500 3-2.500 3 2.500' fill='none' stroke='#22384a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M15 47c9 7 25 7 34 0l1.500 6c-10 7.500-27 7.500-37 0z' fill='#3d6fa3' stroke='#234a70' stroke-width='2.4' stroke-linejoin='round'/><path d='M41 54l8-1.500 2 9h-8z' fill='#3d6fa3' stroke='#234a70' stroke-width='2.4' stroke-linejoin='round'/><path d='M7 34c-3 3 3 5 0 9M57 34c3 3-3 5 0 9' fill='none' stroke='#2f6690' stroke-width='2.4' stroke-linecap='round'/></symbol></svg><div class='mstrip'><span class='zh'>阿弟西语研究社</span><span>今天天气怎么样？</span></div><main><div class='head' id='head'><h1>¿Qué tiempo hace hoy?</h1><div class='tabs' id='tabs'><button data-mode='hablar'>Hablar</button><button data-mode='escuchar'>Escuchar</button></div></div><section id='hablar' hidden><p class='do'>你觉得今天这个城市天气怎么样？先用西班牙语说一说，再看答案。</p><div class='nav'><button id='h-prev' aria-label='Ciudad anterior'>◀</button><span class='c' id='h-n'></span><button id='h-next' aria-label='Ciudad siguiente'>▶</button></div><p class='city' id='h-city'></p><p class='city-zh' id='h-zh'></p><p class='frame' id='h-frame'></p><button class='main' id='h-show'>Ver el tiempo</button><div id='h-real' hidden><div class='icons'><span class='icons' id='h-icons'></span><span class='temp' id='h-temp'></span></div><p class='say' id='h-say'></p><button id='h-ask'>¿Qué estación es?</button><p class='season' id='h-season' hidden></p></div></section><section id='escuchar' hidden><p class='do'>听三个城市的天气，把图标放到对的城市。拖过去，或者先点图标，再点城市。图标可以重复用。</p><div class='nav'><button class='r-prev' aria-label='Ronda anterior'>◀</button><span class='c'><b class='r-n'></b>Código <span class='r-code'></span></span><button class='r-next' aria-label='Ronda siguiente'>▶</button></div><div class='cities'><div class='spot'><p class='name' id='name0'></p><button class='slot' id='slot0' data-i='0'></button></div><div class='spot'><p class='name' id='name1'></p><button class='slot' id='slot1' data-i='1'></button></div><div class='spot'><p class='name' id='name2'></p><button class='slot' id='slot2' data-i='2'></button></div></div><div class='tray'><button class='piece' data-k='sol' aria-label='sol'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-sol'/></svg></button><button class='piece' data-k='nubes' aria-label='nubes'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-nubes'/></svg></button><button class='piece' data-k='lluvia' aria-label='lluvia'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-lluvia'/></svg></button><button class='piece' data-k='nieve' aria-label='nieve'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-nieve'/></svg></button><button class='piece' data-k='viento' aria-label='viento'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-viento'/></svg></button><button class='piece' data-k='calor' aria-label='calor'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-calor'/></svg></button><button class='piece' data-k='frio' aria-label='frio'><svg viewBox='0 0 64 64' aria-hidden='true'><use href='#i-frio'/></svg></button></div><div class='acts'><button class='main' id='check'>Comprobar</button><button id='clear'>Vaciar</button><span class='result' id='result' aria-live='polite'></span></div><div class='voice'><button id='say'></button><label>Velocidad <input type='range' id='rate' min='0.5' max='1.2' step='0.1'><span id='rate-n'></span></label><p class='voice-msg' id='voice-msg'></p></div></section><section id='profe' hidden><div class='nav'><button class='r-prev' aria-label='Ronda anterior'>◀</button><span class='c'><b class='r-n'></b>Código <span class='r-code'></span></span><button class='r-next' aria-label='Ronda siguiente'>▶</button></div><ol class='p-list' id='p-list'></ol><p class='p-help'>Pon la misma ronda en la pantalla del alumno. El código debe ser igual en las dos. Si no lo es, toca ↻ en las dos.</p></section><div class='bar'><button id='reload' aria-label='Actualizar'>↻</button><button id='size' aria-label='Tamaño de letra'>A+</button><span class='status' id='status' role='status'></span><a href='https://open-meteo.com/' target='_blank' rel='noopener'>Open-Meteo.com</a></div></main><script>const D={"titulo": "¿Qué tiempo hace hoy?", "titulo_zh": "今天天气怎么样？", "frases": {"sol": "hace sol", "nubes": "está nublado", "lluvia": "llueve", "nieve": "nieva", "viento": "hace viento", "calor": "hace calor", "frio": "hace frío", "grado": "{n} grado", "grados": "{n} grados", "menos": "menos", "marco": "Creo que hoy en {ciudad}…", "respuesta": "Hoy en {ciudad} {frase}.", "y": "y", "pregunta_estacion": "¿Qué estación es?", "estacion": "En {ciudad} es {estacion}."}, "estaciones": {"primavera": "春天", "verano": "夏天", "otoño": "秋天", "invierno": "冬天"}, "ciudades": [{"id": "taipei", "es": "Taipéi", "zh": "台北", "lat": 25.04, "lon": 121.56, "grupo": "templado", "ejemplo": ["lluvia", 18]}, {"id": "harbin", "es": "Harbin", "zh": "哈尔滨", "lat": 45.8, "lon": 126.53, "grupo": "frio", "ejemplo": ["sol", -12]}, {"id": "sidney", "es": "Sídney", "zh": "悉尼", "lat": -33.87, "lon": 151.21, "grupo": "sur", "ejemplo": ["sol", 29]}, {"id": "londres", "es": "Londres", "zh": "伦敦", "lat": 51.51, "lon": -0.13, "grupo": "frio", "ejemplo": ["lluvia", 9]}, {"id": "madrid", "es": "Madrid", "zh": "马德里", "lat": 40.42, "lon": -3.7, "grupo": "sur", "ejemplo": ["sol", 12]}, {"id": "hongkong", "es": "Hong Kong", "zh": "香港", "lat": 22.32, "lon": 114.17, "grupo": "templado", "ejemplo": ["nubes", 21]}, {"id": "moscu", "es": "Moscú", "zh": "莫斯科", "lat": 55.75, "lon": 37.62, "grupo": "frio", "ejemplo": ["nieve", -7]}, {"id": "buenos", "es": "Buenos Aires", "zh": "布宜诺斯艾利斯", "lat": -34.61, "lon": -58.38, "grupo": "sur", "ejemplo": ["viento", 31]}, {"id": "shanghai", "es": "Shanghái", "zh": "上海", "lat": 31.23, "lon": 121.47, "grupo": "templado", "ejemplo": ["nubes", 10]}, {"id": "nuevayork", "es": "Nueva York", "zh": "纽约", "lat": 40.71, "lon": -74.01, "grupo": "frio", "ejemplo": ["viento", 4]}, {"id": "barcelona", "es": "Barcelona", "zh": "巴塞罗那", "lat": 41.39, "lon": 2.17, "grupo": "sur", "ejemplo": ["nubes", 14]}, {"id": "tokio", "es": "Tokio", "zh": "东京", "lat": 35.68, "lon": 139.69, "grupo": "templado", "ejemplo": ["sol", 11]}, {"id": "pekin", "es": "Pekín", "zh": "北京", "lat": 39.9, "lon": 116.41, "grupo": "frio", "ejemplo": ["viento", 1]}, {"id": "cabo", "es": "Ciudad del Cabo", "zh": "开普敦", "lat": -33.92, "lon": 18.42, "grupo": "sur", "ejemplo": ["viento", 26]}, {"id": "singapur", "es": "Singapur", "zh": "新加坡", "lat": 1.35, "lon": 103.82, "grupo": "templado", "ejemplo": ["lluvia", 30], "sin_estaciones": true}]};
+"use strict";
+const F = D.frases, C = D.ciudades, $ = id => document.getElementById(id);
+const KINDS = ["sol", "nubes", "lluvia", "nieve", "viento", "calor", "frio"];
+const mem = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem("tiempo:" + k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("tiempo:" + k, JSON.stringify(v)); } catch {} }
+};
+const icon = k => `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+
+/* ---------------------------------------------------------------- the rule
+   One category per city, from the city's own 9:00–18:00. See README. */
+const RULE = { from: 9, to: 18, rainMm: 0.2, wetHours: 3, windKmh: 30, windHours: 5, clearShare: 0.5, hot: 28, cold: 10 };
+const SNOW = [71, 73, 75, 77, 85, 86];
+const RAIN = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 97, 99];
+function classify(h) {
+  let rain = 0, snow = 0, wind = 0, clear = 0, light = 0;
+  h.time.forEach((t, i) => {
+    const hour = +t.slice(11, 13);
+    if (hour < RULE.from || hour > RULE.to) return;
+    const code = h.weather_code[i];
+    if (SNOW.includes(code)) snow++;
+    else if (RAIN.includes(code) && h.precipitation[i] >= RULE.rainMm) rain++;
+    if (h.wind_speed_10m[i] >= RULE.windKmh) wind++;
+    if (h.is_day[i]) { light++; clear += code <= 1 ? 1 : code === 2 ? 0.5 : 0; }
+  });
+  if (rain + snow >= RULE.wetHours) return snow >= rain ? "nieve" : "lluvia";
+  if (wind >= RULE.windHours) return "viento";
+  return light && clear / light >= RULE.clearShare ? "sol" : "nubes";
+}
+const feel = t => t >= RULE.hot ? "calor" : t <= RULE.cold ? "frio" : null;
+function season(city, date) {
+  const s = Math.floor((+date.slice(5, 7) % 12) / 3);            // 0 = Dec–Feb
+  return ["invierno", "primavera", "verano", "otoño"][city.lat >= 0 ? s : (s + 2) % 4];
+}
+
+/* ---------------------------------------------------------------- the data */
+let W = null, busy = false;       // W = {source, at, cities:{id:{cat,max,date}}}
+const localDay = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+async function load() {
+  if (busy) return;
+  busy = true; stopTalking(); paintStatus();
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + C.map(c => c.lat) +
+    "&longitude=" + C.map(c => c.lon) +
+    "&hourly=weather_code,precipitation,wind_speed_10m,is_day" +
+    "&daily=temperature_2m_max&timezone=auto&forecast_days=1";
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 9000);
+  try {
+    const r = await fetch(url, { signal: stop.signal, cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const list = await r.json(), cities = {};
+    if (list.length !== C.length) throw new Error("faltan ciudades");
+    list.forEach((x, i) => {
+      const max = x.daily.temperature_2m_max[0];
+      if (typeof max !== "number") throw new Error("sin temperatura");
+      cities[C[i].id] = { cat: classify(x.hourly), max: Math.round(max) || 0, date: x.daily.time[0] };
+    });
+    W = { source: "real", at: Date.now(), cities };
+    mem.set("datos", W);
+  } catch (err) {
+    console.warn("tiempo:", err.message);
+    const old = mem.get("datos", null);
+    if (old && C.every(c => old.cities[c.id])) W = { ...old, source: "guardado" };
+    else {
+      const date = localDay(new Date()), cities = {};
+      C.forEach(c => cities[c.id] = { cat: c.ejemplo[0], max: c.ejemplo[1], date });
+      W = { source: "ejemplo", at: Date.now(), cities };
+    }
+  }
+  clearTimeout(timer); busy = false;
+  paint();
+}
+function paintStatus() {
+  const s = $("status"), when = W && new Date(W.at);
+  const hhmm = when && String(when.getHours()).padStart(2, "0") + ":" + String(when.getMinutes()).padStart(2, "0");
+  $("reload").disabled = busy;
+  const warn = !busy && W && W.source !== "real";
+  s.className = "status" + (warn ? " warn" : "");
+  if (warn) $("head").after(s); else $("size").after(s);      // a warning goes to the top
+  s.innerHTML = busy || !W ? "正在加载天气…"
+    : W.source === "real" ? `真实天气 · ${hhmm}`
+    : W.source === "guardado" ? `<b>没有网络</b> · 这是 ${when.getMonth() + 1}月${when.getDate()}日 ${hhmm} 的天气`
+    : "<b>EJEMPLO</b> · 没有网络，这不是真实天气";
+}
+
+/* ----------------------------------------------------------- the sentences */
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+function degrees(n) {
+  const a = Math.abs(n), s = fill(a === 1 ? F.grado : F.grados, { n: (n < 0 ? F.menos + " " : "") + a });
+  return s[0].toUpperCase() + s.slice(1) + ".";
+}
+const sentence = (c, frase) => fill(F.respuesta, { ciudad: c.es, frase }) + " " + degrees(W.cities[c.id].max);
+
+/* The three cities of a round: one from each climate group, by fixed
+   arithmetic, so two devices on the same round always agree. */
+const G = ["frio", "templado", "sur"].map(g => C.filter(c => c.grupo === g));
+function trio(n) {
+  const i = n - 1, j = Math.floor(i / 5);
+  const t = [G[0][i % 5], G[1][(i * 2 + j) % 5], G[2][(i * 3 + 1 + j * 2) % 5]];
+  return [0, 1, 2].map(k => t[(k + n) % 3]);
+}
+/* What is said about each. One fixed place per round talks about heat or cold
+   instead of the sky, when that city is hot or cold enough. After that, a sky
+   word that would repeat gives way to heat or cold too, if that is still new. */
+function answers(n) {
+  const list = trio(n).map((c, k) => {
+    const w = W.cities[c.id];
+    return { c, k: (k === (n * 2) % 3 && feel(w.max)) || w.cat };
+  });
+  const said = k => list.filter(a => a.k === k).length;
+  list.forEach(a => {
+    const f = feel(W.cities[a.c.id].max);
+    if (f && a.k !== f && said(a.k) > 1 && !said(f)) a.k = f;
+  });
+  return list;
+}
+function code(n) {
+  let h = n * 131 + 7;
+  answers(n).forEach(a => h = (h * 31 + KINDS.indexOf(a.k) + 1) % 9973);
+  return String(100 + h % 900);
+}
+
+/* ------------------------------------------------------------------ hablar */
+let city = mem.get("ciudad", 0) % C.length, shown = false, seasonOn = false;
+function paintHablar() {
+  const c = C[city], w = W && W.cities[c.id];
+  $("h-n").textContent = `${city + 1} / ${C.length}`;
+  $("h-city").textContent = c.es; $("h-zh").textContent = c.zh;
+  $("h-frame").textContent = fill(F.marco, { ciudad: c.es });
+  $("h-show").hidden = shown; $("h-show").disabled = !w || busy;
+  $("h-real").hidden = !shown;
+  if (!shown || !w) return;
+  const f = feel(w.max);
+  $("h-icons").innerHTML = `<span class="tile big">${icon(w.cat)}</span>` + (f ? `<span class="tile">${icon(f)}</span>` : "");
+  $("h-temp").textContent = (w.max < 0 ? "−" : "") + Math.abs(w.max) + "°";
+  $("h-say").textContent = sentence(c, F[w.cat] + (f ? ` ${F.y} ${F[f]}` : ""));
+  const s = season(c, w.date);
+  $("h-ask").hidden = seasonOn || !!c.sin_estaciones;    // no seasons on the equator
+  $("h-season").hidden = !seasonOn;
+  $("h-season").innerHTML = `${fill(F.estacion, { ciudad: c.es, estacion: s })} <span class="zh">${D.estaciones[s]}</span>`;
+}
+function goCity(d) { city = (city + d + C.length) % C.length; mem.set("ciudad", city); shown = seasonOn = false; paintHablar(); }
+
+/* ---------------------------------------------------------------- escuchar */
+let round = Math.max(1, mem.get("ronda", 1)), placed = [null, null, null], held = null;
+// held = {kind, from}: the picked-up piece; from = slot number, or null = tray
+function paintEscuchar() {
+  document.querySelectorAll(".r-n").forEach(x => x.textContent = "Ronda " + round);
+  document.querySelectorAll(".r-prev").forEach(x => x.disabled = round === 1);
+  document.querySelectorAll(".r-code").forEach(x => x.textContent = W ? code(round) : "…");
+  trio(round).forEach((c, i) => {
+    const s = $("slot" + i);
+    $("name" + i).innerHTML = `${c.es}<span>${c.zh}</span>`;
+    s.innerHTML = placed[i] ? icon(placed[i]) : "";
+    s.classList.toggle("full", !!placed[i]);
+    s.classList.toggle("held", !!held && held.from === i);
+    s.classList.toggle("open", !!held && held.from !== i);
+    s.setAttribute("aria-label", c.es);
+  });
+  document.querySelectorAll(".piece").forEach(p =>
+    p.classList.toggle("held", !!held && held.from === null && held.kind === p.dataset.k));
+  $("check").disabled = !W || busy || placed.includes(null);
+  $("clear").disabled = placed.every(x => !x);
+  $("say").disabled = !W || busy;
+}
+function put(i, from) {                 // drop the held piece on slot i
+  if (from !== null) placed[from] = placed[i];      // two filled boxes swap
+  placed[i] = held.kind; held = null; $("result").textContent = "";
+  paintEscuchar();
+}
+function takeOff(i) { placed[i] = null; held = null; $("result").textContent = ""; paintEscuchar(); }
+function goRound(d) {
+  round = Math.max(1, round + d); mem.set("ronda", round);
+  placed = [null, null, null]; held = null; $("result").textContent = ""; stopTalking();
+  paintEscuchar(); paintProfe();
+}
+function check() {
+  const ok = answers(round).filter((a, i) => a.k === placed[i]).length;
+  $("result").innerHTML = ok === 3 ? "<b>3 / 3</b> ¡Muy bien!" : `<b>${ok} / 3</b>`;
+}
+/* tap: read from pointerup, because a phone drops the click of a tap that
+   follows a drag quickly. The click event is only used for the keyboard. */
+function tap(el) {
+  if (el.dataset.k) held = held && held.from === null && held.kind === el.dataset.k ? null : { kind: el.dataset.k, from: null };
+  else {
+    const i = +el.dataset.i;
+    if (held && held.from !== i) return put(i, held.from);
+    held = held ? null : placed[i] ? { kind: placed[i], from: i } : null;
+  }
+  paintEscuchar();
+}
+/* drag: pointer events, so finger, pen and mouse are the same code */
+let drag = null;
+function startDrag(e) {
+  const el = e.currentTarget;
+  if (drag || e.button) return;
+  const from = el.dataset.k ? null : +el.dataset.i, kind = el.dataset.k || placed[from];
+  drag = { el, from, kind, id: e.pointerId, x: e.clientX, y: e.clientY, ghost: null };
+  el.setPointerCapture(e.pointerId);
+}
+function moveDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.kind) return;               // an empty box can be tapped, not dragged
+  if (!drag.ghost) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    held = { kind: drag.kind, from: drag.from }; paintEscuchar();
+    drag.ghost = document.createElement("div");
+    drag.ghost.className = "ghost-piece"; drag.ghost.innerHTML = icon(drag.kind);
+    document.body.append(drag.ghost);
+  }
+  drag.ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-60%)`;
+  const t = slotAt(e.clientX, e.clientY);
+  [0, 1, 2].forEach(i => $("slot" + i).classList.toggle("over", i === t));
+}
+function slotAt(x, y) {                 // forgiving: the whole city card counts
+  for (let i = 0; i < 3; i++) {
+    const r = $("slot" + i).parentElement.getBoundingClientRect();
+    if (x > r.left - 6 && x < r.right + 6 && y > r.top - 24 && y < r.bottom + 24) return i;
+  }
+  return null;
+}
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (!d.ghost) { if (e.type === "pointerup") tap(d.el); return; }
+  d.ghost.remove();
+  [0, 1, 2].forEach(i => $("slot" + i).classList.remove("over"));
+  const t = e.type === "pointerup" ? slotAt(e.clientX, e.clientY) : d.from;
+  if (t !== null && t !== d.from) return put(t, d.from);
+  if (t === null && d.from !== null) return takeOff(d.from);
+  held = null; paintEscuchar();
+}
+
+/* ------------------------------------------------------------------- voice */
+let talking = 0;
+const synth = window.speechSynthesis;
+function stopTalking() { talking++; if (synth) synth.cancel(); $("say").classList.remove("playing"); $("say").textContent = "▶ Leer en voz alta"; }
+function talk() {
+  if ($("say").classList.contains("playing")) return stopTalking();
+  stopTalking();
+  const voices = synth ? synth.getVoices() : [];
+  const norm = v => v.lang.replace("_", "-").toLowerCase();
+  const voice = voices.find(v => norm(v) === "es-es") || voices.find(v => norm(v).startsWith("es"));
+  if (!synth || (voices.length && !voice)) { $("voice-msg").textContent = "这台设备没有西班牙语语音。请老师来读。"; return; }
+  $("voice-msg").textContent = "";
+  const me = talking, list = answers(round).map(a => sentence(a.c, F[a.k]));
+  $("say").classList.add("playing"); $("say").textContent = "■ Parar";
+  const next = i => {
+    if (me !== talking) return;
+    if (i === list.length) return stopTalking();
+    const u = new SpeechSynthesisUtterance(list[i]);
+    u.lang = "es-ES"; if (voice) u.voice = voice;
+    u.rate = +$("rate").value;
+    u.onend = () => setTimeout(next, 900, i + 1);
+    u.onerror = () => { if (me === talking) { stopTalking(); $("voice-msg").textContent = "声音没有播放成功。请再试一次，或者请老师来读。"; } };
+    window._u = u;                       // Chrome drops unreferenced utterances
+    synth.speak(u);
+  };
+  next(0);
+}
+
+/* ------------------------------------------------------------------- profe */
+function paintProfe() {
+  $("p-list").innerHTML = !W || busy ? "" : answers(round).map(a =>
+    `<li><span class="tile">${icon(a.k)}</span><p>${sentence(a.c, F[a.k])}</p></li>`).join("");
+}
+
+/* ------------------------------------------------------------------- shell */
+let mode = mem.get("modo", "hablar");
+function paint() {
+  const profe = location.hash === "#profe";
+  $("tabs").hidden = profe;
+  $("hablar").hidden = profe || mode !== "hablar";
+  $("escuchar").hidden = profe || mode !== "escuchar";
+  $("profe").hidden = !profe;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  paintStatus(); paintHablar(); paintEscuchar(); paintProfe();
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  mode = b.dataset.mode; mem.set("modo", mode); stopTalking(); held = null; paint();
+});
+$("h-prev").onclick = () => goCity(-1);
+$("h-next").onclick = () => goCity(1);
+$("h-show").onclick = () => { shown = true; paintHablar(); };
+$("h-ask").onclick = () => { seasonOn = true; paintHablar(); };
+document.querySelectorAll(".r-prev").forEach(b => b.onclick = () => goRound(-1));
+document.querySelectorAll(".r-next").forEach(b => b.onclick = () => goRound(1));
+document.querySelectorAll(".piece,.slot").forEach(el => {
+  // Without this the browser reads a quick drag as a scroll flick, and then
+  // swallows the next tap anywhere on the page (Comprobar looked dead).
+  el.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
+  el.addEventListener("pointerdown", startDrag);
+  el.addEventListener("pointermove", moveDrag);
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", endDrag);
+  el.addEventListener("click", e => { if (!e.detail) tap(el); });
+});
+$("check").onclick = check;
+$("clear").onclick = () => { placed = [null, null, null]; held = null; $("result").textContent = ""; paintEscuchar(); };
+$("say").onclick = talk;
+$("rate").value = mem.get("velocidad", 0.8);
+const rateLabel = () => $("rate-n").textContent = (+$("rate").value).toFixed(1).replace(".", ",") + "×";
+$("rate").oninput = () => { mem.set("velocidad", +$("rate").value); rateLabel(); };
+rateLabel();
+const SIZES = [1, 1.15, 1.3];
+let size = mem.get("letra", 0) % 3;
+const setSize = () => document.documentElement.style.setProperty("--z", SIZES[size]);
+$("size").onclick = () => { size = (size + 1) % 3; mem.set("letra", size); setSize(); };
+setSize();
+$("reload").onclick = load;
+addEventListener("hashchange", () => { stopTalking(); paint(); });
+if (synth) synth.getVoices();
+paint(); load();
+</script></body></html>
